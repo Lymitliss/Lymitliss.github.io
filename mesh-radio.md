@@ -234,52 +234,154 @@ permalink: /mesh-radio/
 </div>
 
 <div class="station-card">
-  <h3 class="mesh-title">Favorite MeshCore Hashtag Channels</h3>
+  <h3 class="mesh-title">MeshCore Hashtag Channels</h3>
+  <p>
+    The <a href="https://analyzer.wo0f.com/channels" class="accent-link">WOØF MeshCore Analyzer</a>
+    is configured to decode 76 channels. The following list uses the same five categories
+    as the Analyzer, with General / Topics divided into smaller subject groups for easier browsing.
+    Channel inclusion does not indicate current activity.
+  </p>
 
-  <p><strong>Regional / Local</strong></p>
+  <p><strong>Puget Sound (15)</strong></p>
   <ul class="station-list">
-    <li><span class="station-label">#seattle:</span> Useful for city and metro-area discussion.</li>
     <li><span class="station-label">#northend:</span> Useful for north-end local context and regional coordination.</li>
-    <li><span class="station-label">#eastside:</span> Useful for Eastside-area local context and regional coordination.</li>
+    <li><span class="station-label">#seattle:</span> Useful for city and metro-area discussion.</li>
+    <li><span class="station-label">#torrent:</span> Local Seattle team channel.</li>
+    <li><span class="station-label">#shoreline:</span> Shoreline area discussion.</li>
     <li><span class="station-label">#snoco:</span> Useful for Snohomish County discussion and north-region coordination.</li>
-    <li><span class="station-label">#pierce:</span> Useful for Pierce County discussion and local coordination.</li>
-    <li><span class="station-label">#olympia:</span> Useful for Olympia-area discussion and south Sound coordination.</li>
     <li><span class="station-label">#capitolhill:</span> Capitol Hill area discussion and local context.</li>
+    <li><span class="station-label">#ravenna:</span> Ravenna neighborhood discussion.</li>
+    <li><span class="station-label">#snohomish:</span> Snohomish area discussion.</li>
+    <li><span class="station-label">#lakestevens:</span> Lake Stevens area discussion.</li>
+    <li><span class="station-label">#vashon-maury:</span> Vashon and Maury Island discussion.</li>
+    <li><span class="station-label">#salishmesh:</span> Salish Mesh community channel.</li>
+    <li><span class="station-label">#eastside:</span> Useful for Eastside-area local context and regional coordination.</li>
+    <li><span class="station-label">#everett:</span> Everett area discussion.</li>
+    <li><span class="station-label">#kitsap:</span> Kitsap area discussion.</li>
+    <li><span class="station-label">#westseattle:</span> West Seattle area discussion.</li>
   </ul>
 
-  <p><strong>Radio / Mesh / Emergency</strong></p>
+  <p><strong>Washington (11)</strong></p>
   <ul class="station-list">
-    <li><span class="station-label">#mesh:</span> General mesh networking discussion and coordination.</li>
-    <li><span class="station-label">#hamradio:</span> Good for broader amateur-radio mesh conversation.</li>
-    <li><span class="station-label">#gmrs:</span> A natural crossover topic for local radio operators.</li>
-    <li><span class="station-label">#emcomm:</span> Emergency communications and preparedness discussion.</li>
-    <li><span class="station-label">#emergency:</span> Emergency-focused coordination and urgent situational traffic.</li>
-    <li><span class="station-label">#weather:</span> Weather observations, alerts, and radio-relevant conditions.</li>
+    <li><span class="station-label">#inw</span></li>
+    <li><span class="station-label">#geg-pub</span></li>
+    <li><span class="station-label">#geg-test</span></li>
+    <li><span class="station-label">#geg-ping</span></li>
+    <li><span class="station-label">#geg-weather</span></li>
+    <li><span class="station-label">#olympia:</span> Useful for Olympia-area discussion and south Sound coordination.</li>
+    <li><span class="station-label">#washington:</span> Washington statewide discussion.</li>
+    <li><span class="station-label">#ellensburg:</span> Ellensburg area discussion.</li>
+    <li><span class="station-label">#tacoma:</span> Tacoma area discussion.</li>
+    <li><span class="station-label">#bham:</span> Bellingham area discussion.</li>
+    <li><span class="station-label">#vancouverwa:</span> Vancouver, Washington area discussion.</li>
   </ul>
 
-  <p><strong>Tech / Automation</strong></p>
+  <p><strong>Oregon (8)</strong></p>
+  <ul class="station-list">
+    <li><span class="station-label">#pdx:</span> Portland metro area discussion.</li>
+    <li><span class="station-label">#oregon:</span> Oregon statewide discussion.</li>
+    <li><span class="station-label">#portland:</span> Portland area discussion.</li>
+    <li><span class="station-label">#beaverton:</span> Beaverton area discussion.</li>
+    <li><span class="station-label">#hillsboro:</span> Hillsboro area discussion.</li>
+    <li><span class="station-label">#gresham:</span> Gresham area discussion.</li>
+    <li><span class="station-label">#salem:</span> Salem area discussion.</li>
+    <li><span class="station-label">#troutdale:</span> Troutdale area discussion.</li>
+  </ul>
+
+  <p><strong>Bots (16)</strong></p>
   <ul class="station-list">
     <li><span class="station-label">#bot:</span> Home to HowlBot, a very helpful bot that replies to a long list of specific commands.</li>
-    <li><span class="station-label">#dev:</span> Development, testing, and software-related MeshCore discussion.</li>
+    <li><span class="station-label">#howlbot</span></li>
+    <li><span class="station-label">#bot-tacoma</span></li>
+    <li><span class="station-label">#bot-van</span></li>
+    <li><span class="station-label">#testing:</span> Testing channel.</li>
+    <li><span class="station-label">#geg-bot</span></li>
+    <li><span class="station-label">#bot-oly</span></li>
+    <li><span class="station-label">#bot-islands</span></li>
+    <li><span class="station-label">#test:</span> Testing channel.</li>
+    <li><span class="station-label">#bot-bham</span></li>
+    <li><span class="station-label">#bot-pdx</span></li>
+    <li><span class="station-label">#olybot</span></li>
+    <li><span class="station-label">#sipesbot</span></li>
+    <li><span class="station-label">#bot-sle</span></li>
+    <li><span class="station-label">#bot-eug</span></li>
+    <li><span class="station-label">#bot-kelso</span></li>
+  </ul>
+
+  <p><strong>General / Topics (26)</strong></p>
+  <p><em>Public / Regional</em></p>
+  <ul class="station-list">
+    <li><span class="station-label">#public:</span> Default public MeshCore channel.</li>
+    <li><span class="station-label">#pnw:</span> Pacific Northwest discussion.</li>
+    <li><span class="station-label">#wvmesh</span></li>
+  </ul>
+
+  <p><em>Radio / Mesh / Emergency</em></p>
+  <ul class="station-list">
+    <li><span class="station-label">#gmrs:</span> A natural crossover topic for local radio operators.</li>
+    <li><span class="station-label">#hamradio:</span> Good for broader amateur-radio mesh conversation.</li>
+    <li><span class="station-label">#ham:</span> Amateur radio discussion.</li>
+    <li><span class="station-label">#emergency:</span> Emergency-focused coordination and urgent situational traffic.</li>
+    <li><span class="station-label">#emcomm:</span> Emergency communications and preparedness discussion.</li>
+    <li><span class="station-label">#sar:</span> Search and rescue discussion.</li>
+    <li><span class="station-label">#sartest:</span> Search and rescue testing.</li>
+    <li><span class="station-label">#multibyte:</span> Multibyte path-hash discussion and testing.</li>
+    <li><span class="station-label">#gmrsradio:</span> GMRS radio discussion.</li>
+  </ul>
+
+  <p><em>News / Weather / Technology</em></p>
+  <ul class="station-list">
+    <li><span class="station-label">#weather:</span> Weather observations, alerts, and radio-relevant conditions.</li>
+    <li><span class="station-label">#news:</span> News discussion.</li>
     <li><span class="station-label">#tech:</span> Technology discussion beyond radio-specific topics.</li>
   </ul>
 
-  <p><strong>Community Interests</strong></p>
+  <p><em>Community / Recreation</em></p>
+  <ul class="station-list">
+    <li><span class="station-label">#coffee:</span> Coffee discussion.</li>
+    <li><span class="station-label">#jokes:</span> Humor and jokes.</li>
+    <li><span class="station-label">#music:</span> Music discussion.</li>
+    <li><span class="station-label">#pnw-swapmeet:</span> Pacific Northwest swap meet discussion.</li>
+    <li><span class="station-label">#wardriving:</span> Wardriving discussion.</li>
+    <li><span class="station-label">#offroad:</span> Off-road recreation discussion.</li>
+    <li><span class="station-label">#transit:</span> Transit, commuting, and transportation discussion.</li>
+    <li><span class="station-label">#events:</span> Community events.</li>
+  </ul>
+
+  <p><em>Sports</em></p>
+  <ul class="station-list">
+    <li><span class="station-label">#seahawks:</span> Seattle Seahawks discussion.</li>
+    <li><span class="station-label">#sports:</span> General sports discussion.</li>
+    <li><span class="station-label">#sounders:</span> Seattle Sounders discussion.</li>
+  </ul>
+
+  <p><strong>Other Community Channels</strong></p>
+  <p>These channels were already listed on this website but are not currently configured in the Analyzer.</p>
+
+  <p><em>Regional / Local</em></p>
+  <ul class="station-list">
+    <li><span class="station-label">#pierce:</span> Useful for Pierce County discussion and local coordination.</li>
+  </ul>
+
+  <p><em>Radio / Mesh / Technology</em></p>
+  <ul class="station-list">
+    <li><span class="station-label">#mesh:</span> General mesh networking discussion and coordination.</li>
+    <li><span class="station-label">#dev:</span> Development, testing, and software-related MeshCore discussion.</li>
+  </ul>
+
+  <p><em>Community Interests</em></p>
   <ul class="station-list">
     <li><span class="station-label">#books:</span> Book discussion and recommendations.</li>
     <li><span class="station-label">#cars:</span> Car and vehicle discussion.</li>
-    <li><span class="station-label">#music:</span> Music discussion.</li>
-    <li><span class="station-label">#transit:</span> Transit, commuting, and transportation discussion.</li>
   </ul>
 
-  <p><strong>Seattle Sports</strong></p>
+  <p><em>Seattle Sports</em></p>
   <ul class="station-list">
-    <li><span class="station-label">#sounders:</span> Seattle Sounders discussion.</li>
     <li><span class="station-label">#huskies:</span> Washington Huskies discussion.</li>
     <li><span class="station-label">#kraken:</span> Seattle Kraken discussion.</li>
     <li><span class="station-label">#mariners:</span> Seattle Mariners discussion.</li>
-    <li><span class="station-label">#seahawks:</span> Seattle Seahawks discussion.</li>
   </ul>
+
 </div>
 
 <div class="station-card">

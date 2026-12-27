@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ page.title }} | WOØF</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" href="{{ '/assets/favicon-v2.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/favicon-v2.png' | relative_url }}">
+
+  {% assign page_description = page.description | default: "WOØF Amateur, GMRS, SDR, and MeshCore radio station site for the greater Puget Sound area." %}
+  {% assign page_social_image = page.image | default: "/assets/ChatGPT%20Image%20Jun%2026%2C%202026%2C%2006_56_20%20PM.png" %}
+
+  <meta name="description" content="{{ page_description }}">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WOØF">
+  <meta property="og:title" content="{{ page.title | default: 'WOØF' }}">
+  <meta property="og:description" content="{{ page_description }}">
+  <meta property="og:url" content="https://wo0f.com{{ page.url | relative_url }}">
+  <meta property="og:image" content="https://wo0f.com{{ page_social_image | relative_url }}">
+  <meta property="og:image:secure_url" content="https://wo0f.com{{ page_social_image | relative_url }}">
+  <meta property="og:image:alt" content="WOØF amateur radio, GMRS, SDR, and MeshCore station preview">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.title | default: 'WOØF' }}">
+  <meta name="twitter:description" content="{{ page_description }}">
+  <meta name="twitter:image" content="https://wo0f.com{{ page_social_image | relative_url }}">
+
+  <link rel="stylesheet" href="{{ '/assets/home-original.css' | relative_url }}">
+</head>
+<body>
+  <div class="container">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <a href="{{ '/' | relative_url }}" class="logo signal-pulse">
+        Whiskey Oscar Zer<span class="callsign-zero">Ø</span> Foxtrot
+      </a>
+
+      <div class="nav-links">
+        <a href="{{ '/' | relative_url }}">Home</a>
+        <span class="nav-separator">|</span>
+        <a href="{{ '/station-information' | relative_url }}">Station Information</a>
+        <span class="nav-separator">|</span>
+        <a href="{{ '/mesh-radio' | relative_url }}">Mesh Radio</a>
+        <span class="nav-separator">|</span>
+        <a href="https://analyzer.wo0f.com/">Mesh Analyzer</a>
+        <span class="nav-separator">|</span>
+        <a href="https://live.wo0f.com/">MeshCore Map</a>
+        <span class="nav-separator">|</span>
+        <a href="{{ '/vhf-uhf-radio' | relative_url }}">VHF/UHF Radio</a>
+        <span class="nav-separator">|</span>
+        <a href="{{ '/hf-radio' | relative_url }}">HF Radio</a>
+        <span class="nav-separator">|</span>
+        <a href="{{ '/sdr' | relative_url }}">SDR</a>
+        <span class="nav-separator">|</span>
+        <a href="{{ '/adsb' | relative_url }}">ADS-B</a>
+        <span class="nav-separator">|</span>
+        <a href="https://drone.wo0f.com/">Drone Tracker</a>
+        <span class="nav-separator">|</span>
+        <a href="{{ '/weather' | relative_url }}">Weather</a>
+        <span class="nav-separator">|</span>
+        <a href="{{ '/projects' | relative_url }}">Projects</a>
+        <span class="nav-separator">|</span>
+        <a href="{{ '/about' | relative_url }}">About</a>
+        <span class="nav-separator">|</span>
+        <a href="{{ '/contact' | relative_url }}">Contact</a>
+        <span class="nav-separator">|</span>
+        <a href="https://pugetmesh.org" target="_blank" rel="noopener">PugetMesh</a>
+      </div>
+    </nav>
+
+    <!-- HOME BANNER (ONLY ON HOME) -->
+    {% if page.url == "/" %}
+    <div class="home-banner" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 24px;">
+      <div style="display: flex; flex-direction: column; justify-content: flex-start; gap: 22px; flex: 1; padding-top: 6px;">
+        <div class="home-banner-line" style="margin: 0;">
+          Into Meshcore or Meshtastic? Visit me at the
+          <a href="https://pugetmesh.org/" target="_blank" rel="noopener">
+            Puget Mesh Discord →
+          </a>
+        </div>
+        <div class="home-banner-line home-banner-line-secondary" style="margin: 0;">
+          Check out my
+          <a href="{{ '/sdr' | relative_url }}" class="home-banner-link-blue">
+            OpenWebRX SDR stream
+          </a>
+          and let me know how it's working!
+        </div>
+      </div>
+      <img src="{{ '/assets/ChatGPT Image May 9, 2026, 06_44_49 PM.png' | relative_url }}" alt="PugetMesh QR code" style="height: 160px; width: auto; flex-shrink: 0; border-radius: 6px;">
+    </div>
+    {% endif %}
+
+    <!-- HERO (HOME ONLY) -->
+    {% if page.url == "/" %}
+    <header class="hero">
+      <h1 class="hero-title">WOØF</h1>
+      <p class="hero-subtitle">Amateur - GMRS - Mesh Radio</p>
+
+      <div class="station-info">
+        <div>
+          <strong>Location</strong>
+          Shoreline, WA
+          <div>Grid: CN87ur</div>
+          <div>Coverage: Seattle Metro / Puget Sound</div>
+        </div>
+        <div>
+          <strong>Bands</strong>
+          VHF / UHF / HF
+        </div>
+        <div>
+          <strong>Modes</strong>
+          FM, AM, SSB, CW, Digital, Mesh
+        </div>
+      </div>
+    </header>
+    {% endif %}
+
+    <!-- PAGE CONTENT -->
+    <main>
+      {{ content }}
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>© {{ site.time | date: "%Y" }} WOØF | Amateur Radio Station</p>
+      <div class="counter">
+        <img src="https://visitor-badge.laobi.icu/badge?page_id=wo0f.wo0f.com" alt="Visitor counter">
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

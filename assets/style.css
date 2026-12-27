@@ -65,25 +65,22 @@ body {
 
 /* NAV LINKS */
 .nav-links {
+  font-family: "Segoe UI", Arial, sans-serif;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
+  gap: 0;
 }
 
-.nav-links a,
-.nav-links a:visited {
-  font-family: system-ui, sans-serif;
+.nav-links a {
   text-decoration: none;
-  white-space: nowrap;
-  color: #FFD84D;
-  font-weight: 600;
-  font-size: 14px;
+  color: #c9d1d9;
+  font-weight: 500;
+  font-size: 0.9rem;
 }
 
 .nav-links a:hover {
-  color: #FFE89B;
-  text-decoration: underline;
+  color: #58a6ff;
 }
 
 .nav-separator {
@@ -559,11 +556,6 @@ footer {
 
   .nav-links {
     flex-wrap: wrap;
-    gap: 8px 12px;
-  }
-
-  .nav-links a {
-    font-size: 13px;
   }
 
   .nav-separator {
@@ -651,4 +643,25 @@ main .adsb-map-heading .woof-related-links {
     font-size: 13px;
     gap: 8px 12px;
   }
+}
+
+
+/* WO0F homepage-matched section headings */
+main h1,
+main h2,
+main h3,
+main h4,
+main h5,
+main h6,
+main .mesh-title,
+main .adsb-map-title,
+main .adsb-mini-title {
+  color: #58A6FF;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Yellow section accents */
+main h2::before,
+main h3::before {
+  color: #FFD84D;
 }

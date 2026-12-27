@@ -30,6 +30,90 @@
   <meta name="twitter:image" content="https://wo0f.com{{ page_social_image | relative_url }}">
 
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+  {% if page.url == "/" %}
+  <!-- ORIGINAL WOØF HOMEPAGE THEME -->
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #0b0f14;
+      color: #e6edf3;
+      font-size: 15px;
+    }
+
+    .nav-links a,
+    .nav-links a:visited {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #c9d1d9;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: #58a6ff;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 2px solid #58a6ff;
+      outline-offset: 3px;
+    }
+
+    h2 {
+      color: #58a6ff;
+    }
+
+    h3 {
+      color: #c9d1d9;
+    }
+
+    h2::before,
+    h3::before {
+      color: #ffd447;
+    }
+
+    .home-banner {
+      background: #0f172a;
+      border: 1px solid #1f2933;
+      border-left: 4px solid #58a6ff;
+      color: #c9d1d9;
+    }
+
+    .home-banner a,
+    .home-banner a:visited {
+      color: #ffd700;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .home-banner a:hover {
+      color: #ffd700;
+      text-decoration: underline;
+    }
+
+    .home-banner a.home-banner-link-blue,
+    .home-banner a.home-banner-link-blue:visited {
+      color: #58a6ff !important;
+    }
+
+    .home-banner a.home-banner-link-blue:hover {
+      color: #79b8ff !important;
+      text-decoration: underline;
+    }
+
+    .station-card {
+      background: #0f172a;
+      border: 1px solid #1f2933;
+      border-left: 4px solid #58a6ff;
+    }
+
+    .mesh-title {
+      color: #58a6ff;
+    }
+  </style>
+  {% endif %}
+
 </head>
 <body>
   <div class="container">
@@ -73,7 +157,7 @@
         </div>
         <div class="home-banner-line home-banner-line-secondary" style="margin: 0;">
           Check out my
-          <a href="{{ '/sdr' | relative_url }}">
+          <a href="{{ '/sdr' | relative_url }}" class="home-banner-link-blue">
             OpenWebRX SDR stream
           </a>
           and let me know how it's working!

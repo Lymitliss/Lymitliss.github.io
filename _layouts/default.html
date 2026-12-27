@@ -35,40 +35,28 @@
   <div class="container">
 
     <!-- NAVBAR -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation">
       <a href="{{ '/' | relative_url }}" class="logo signal-pulse">
         Whiskey Oscar Zer<span class="callsign-zero">Ø</span> Foxtrot
       </a>
 
       <div class="nav-links">
-        <a href="{{ '/' | relative_url }}">Home</a>
-        <span class="nav-separator">|</span>
+        <a href="{{ '/' | relative_url }}">
+          {% if page.url == "/" %}Home{% else %}← Back to WOØF.com{% endif %}
+        </a>
         <a href="{{ '/station-information' | relative_url }}">Station Information</a>
-        <span class="nav-separator">|</span>
         <a href="{{ '/mesh-radio' | relative_url }}">Mesh Radio</a>
-        <span class="nav-separator">|</span>
-        <a href="https://analyzer.wo0f.com/">Mesh Analyzer</a>
-        <span class="nav-separator">|</span>
+        <a href="https://analyzer.wo0f.com/">MeshCore Analyzer</a>
         <a href="https://live.wo0f.com/">MeshCore Map</a>
-        <span class="nav-separator">|</span>
         <a href="{{ '/vhf-uhf-radio' | relative_url }}">VHF/UHF Radio</a>
-        <span class="nav-separator">|</span>
         <a href="{{ '/hf-radio' | relative_url }}">HF Radio</a>
-        <span class="nav-separator">|</span>
         <a href="{{ '/sdr' | relative_url }}">SDR</a>
-        <span class="nav-separator">|</span>
         <a href="{{ '/adsb' | relative_url }}">ADS-B</a>
-        <span class="nav-separator">|</span>
         <a href="https://drone.wo0f.com/">Drone Tracker</a>
-        <span class="nav-separator">|</span>
         <a href="{{ '/weather' | relative_url }}">Weather</a>
-        <span class="nav-separator">|</span>
         <a href="{{ '/projects' | relative_url }}">Projects</a>
-        <span class="nav-separator">|</span>
         <a href="{{ '/about' | relative_url }}">About</a>
-        <span class="nav-separator">|</span>
         <a href="{{ '/contact' | relative_url }}">Contact</a>
-        <span class="nav-separator">|</span>
         <a href="https://pugetmesh.org" target="_blank" rel="noopener">PugetMesh</a>
       </div>
     </nav>
@@ -85,7 +73,7 @@
         </div>
         <div class="home-banner-line home-banner-line-secondary" style="margin: 0;">
           Check out my
-          <a href="{{ '/sdr' | relative_url }}" class="home-banner-link-blue">
+          <a href="{{ '/sdr' | relative_url }}">
             OpenWebRX SDR stream
           </a>
           and let me know how it's working!

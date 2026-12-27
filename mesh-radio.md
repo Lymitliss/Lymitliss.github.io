@@ -6,6 +6,12 @@ permalink: /mesh-radio/
 
 ## Mesh Radio
 
+<nav class="woof-related-links" aria-label="MeshCore tools">
+  <a href="https://analyzer.wo0f.com/">MeshCore Analyzer</a>
+  <a href="https://live.wo0f.com/">MeshCore Map</a>
+  <a href="https://analyzer.wo0f.com/intelligence">Mesh Intelligence</a>
+</nav>
+
 <div class="station-card">
   <h3 class="mesh-title">Overview</h3>
   <p>

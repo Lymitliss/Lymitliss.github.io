@@ -292,12 +292,16 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WOØF 
 
 <div class="adsb-map-heading">
   <span class="adsb-map-title">Live Aircraft Map</span>
-  <a class="adsb-fullscreen"
-     href="https://adsb.wo0f.com/"
-     target="_blank"
-     rel="noopener">
-    Open Full-Screen Map ↗
-  </a>
+  <nav class="woof-related-links" aria-label="Aircraft tracking tools">
+    <a class="adsb-fullscreen"
+       href="https://adsb.wo0f.com/"
+       target="_blank"
+       rel="noopener">
+      Open Full-Screen Map ↗
+    </a>
+    <a href="https://drone.wo0f.com/">Drone Tracker</a>
+    <a href="https://adsb.wo0f.com/graphs1090/">Performance Graphs</a>
+  </nav>
 </div>
 
 <div class="adsb-map-wrapper">

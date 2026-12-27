@@ -1,9 +1,9 @@
 /* GLOBAL */
 body {
   margin: 0;
-  font-family: "Segoe UI", Arial, sans-serif;
-  background: #0b0f14;
-  color: #e6edf3;
+  font-family: system-ui, sans-serif;
+  background: #0B1020;
+  color: #E8EEFC;
   font-size: 15px;
 }
 
@@ -68,18 +68,22 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0;
+  gap: 8px 16px;
 }
 
-.nav-links a {
+.nav-links a,
+.nav-links a:visited {
+  font-family: system-ui, sans-serif;
   text-decoration: none;
-  color: #c9d1d9;
-  font-weight: 500;
-  font-size: 0.9rem;
+  white-space: nowrap;
+  color: #FFD84D;
+  font-weight: 600;
+  font-size: 14px;
 }
 
 .nav-links a:hover {
-  color: #58a6ff;
+  color: #FFE89B;
+  text-decoration: underline;
 }
 
 .nav-separator {
@@ -145,7 +149,7 @@ main {
 }
 
 h2 {
-  color: #58a6ff;
+  color: #E8EEFC;
   border-bottom: 1px solid #1f2933;
   padding-bottom: 5px;
   margin-top: 25px;
@@ -155,7 +159,7 @@ h2 {
 }
 
 h3 {
-  color: #c9d1d9;
+  color: #E8EEFC;
   margin-top: 0;
   display: flex;
   align-items: center;
@@ -165,20 +169,21 @@ h3 {
 h2::before,
 h3::before {
   content: "▸";
-  color: #ffd447;
+  color: #FFD84D;
   font-size: 0.9rem;
   flex: 0 0 auto;
 }
 
 /* Accent link (used across site) */
-.accent-link {
-  color: #ffd447;
+.accent-link,
+.accent-link:visited {
+  color: #FFD84D;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .accent-link:hover {
-  color: #ffea85;
+  color: #FFE89B;
   text-decoration: underline;
 }
 
@@ -202,7 +207,7 @@ h3::before {
 
 .home-banner a,
 .home-banner a:visited {
-  color: #ffd700;
+  color: #FFD84D;
   font-weight: 800;
   text-decoration: none;
 }
@@ -494,9 +499,9 @@ h3::before {
 
 /* STATION PAGE */
 .station-card {
-  background: #0f172a;
-  border: 1px solid #1f2933;
-  border-left: 4px solid #58a6ff;
+  background: #131B2C;
+  border: 1px solid #29354D;
+  border-left: 4px solid #FFD84D;
   border-radius: 6px;
   padding: 18px;
   margin-top: 20px;
@@ -520,7 +525,7 @@ h3::before {
 .mesh-title {
   font-size: 1.15rem;
   font-weight: 700;
-  color: #58a6ff;
+  color: #E8EEFC;
   margin-bottom: 12px;
   letter-spacing: 0.5px;
   display: flex;
@@ -554,6 +559,11 @@ footer {
 
   .nav-links {
     flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .nav-links a {
+    font-size: 13px;
   }
 
   .nav-separator {
@@ -585,5 +595,60 @@ footer {
 
   .band-list span {
     text-align: left;
+  }
+}
+
+
+/* WOØF standardized link styling */
+main a,
+main a:visited {
+  color: #FFD84D;
+}
+
+main a:hover,
+.home-banner a:hover {
+  color: #FFE89B;
+}
+
+a:focus-visible {
+  outline: 2px solid #FFD84D;
+  outline-offset: 3px;
+}
+
+.woof-related-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 12px 0;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.woof-related-links a,
+.woof-related-links a:visited {
+  color: #FFD84D;
+  text-decoration: none;
+}
+
+.woof-related-links a:hover {
+  color: #FFE89B;
+  text-decoration: underline;
+}
+
+main .adsb-map-heading {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+main .adsb-map-heading .woof-related-links {
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .woof-related-links {
+    font-size: 13px;
+    gap: 8px 12px;
   }
 }

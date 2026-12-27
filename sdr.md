@@ -13,7 +13,7 @@ permalink: /sdr/
   </p>
   <p>
     <a href="https://rx.wo0f.com/" target="_blank" rel="noopener" class="accent-link">
-      https://rx.wo0f.com/
+      Open Live SDR ↗
     </a>
   </p>
   <p>

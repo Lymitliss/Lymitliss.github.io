@@ -1,10 +1,10 @@
 ---
 layout: default
-title: Mesh Analyzer
+title: MeshCore Analyzer
 permalink: /analyzer/
 ---
 
-## Mesh Analyzer
+## MeshCore Analyzer
 
 <div class="station-card">
   <h3>Live WOØF MeshCore Analyzer</h3>
@@ -14,7 +14,11 @@ permalink: /analyzer/
   </p>
   <p>
     <a href="https://analyzer.wo0f.com/channels" target="_blank" rel="noopener" class="accent-link">
-      Open the live analyzer
+      Open MeshCore Analyzer ↗
     </a>
   </p>
+  <nav class="woof-related-links" aria-label="Related MeshCore tools">
+    <a href="https://live.wo0f.com/">MeshCore Map</a>
+    <a href="https://analyzer.wo0f.com/intelligence">Mesh Intelligence</a>
+  </nav>
 </div>

@@ -1,13 +1,13 @@
 ---
 layout: default
 title: ADS-B Aircraft Tracking
-description: Live 1090 MHz ADS-B and 978 MHz UAT aircraft tracking from the WO├ÿF receiving station in Shoreline, Washington.
+description: Live 1090 MHz ADS-B and 978 MHz UAT aircraft tracking from the WOØF receiving station in Shoreline, Washington.
 permalink: /adsb/
 ---
 
 # ADS-B Aircraft Tracking
 
-Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WO├ÿF receiving station in Shoreline, Washington.
+Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WOØF receiving station in Shoreline, Washington.
 
 <style>
   .adsb-mini-grid {
@@ -236,7 +236,7 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WO├�
     <div class="adsb-mini-title">1090 MHz ADS-B</div>
 
     <div class="adsb-mini-reading">
-      <strong class="adsb-mini-count" id="adsb-count-1090">ΓÇö</strong>
+      <strong class="adsb-mini-count" id="adsb-count-1090">—</strong>
       <span class="adsb-mini-label">Aircraft / 60 sec</span>
     </div>
 
@@ -251,7 +251,7 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WO├�
               data-adsb-band="1090"
               aria-controls="adsb-details-1090"
               aria-expanded="false">
-        Aircraft details Γåô
+        Aircraft details ↓
       </button>
     </div>
 
@@ -264,7 +264,7 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WO├�
     <div class="adsb-mini-title">978 MHz UAT</div>
 
     <div class="adsb-mini-reading">
-      <strong class="adsb-mini-count" id="adsb-count-978">ΓÇö</strong>
+      <strong class="adsb-mini-count" id="adsb-count-978">—</strong>
       <span class="adsb-mini-label">Aircraft / 60 sec</span>
     </div>
 
@@ -279,7 +279,7 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WO├�
               data-adsb-band="978"
               aria-controls="adsb-details-978"
               aria-expanded="false">
-        Aircraft details Γåô
+        Aircraft details ↓
       </button>
     </div>
 
@@ -320,7 +320,7 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WO├�
   }
 
   .woof-acars-title::before {
-    content: "Γû╕ ";
+    content: "▸ ";
     color: #ffd54a;
   }
 
@@ -414,12 +414,12 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WO├�
        href="https://acarsdrama.com/"
        target="_blank"
        rel="noopener noreferrer">
-      ACARS Drama Γåù
+      ACARS Drama ↗
     </a>
   </div>
 
   <div class="woof-acars-message" id="woof-acars-message">
-    Loading published worldwide messagesΓÇª
+    Loading published worldwide messages…
   </div>
 
   <div class="woof-acars-footer">
@@ -432,19 +432,19 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WO├�
          href="https://live.acarsdrama.com/@acarsdrama"
          target="_blank"
          rel="noopener noreferrer">
-        Read original Γåù
+        Read original ↗
       </a>
     </div>
 
     <div class="woof-acars-controls">
       <button type="button" id="woof-acars-prev"
-              aria-label="Previous ACARS message" disabled>ΓÇ╣</button>
+              aria-label="Previous ACARS message" disabled>‹</button>
 
       <button type="button" id="woof-acars-pause"
               aria-label="Pause message rotation">Pause</button>
 
       <button type="button" id="woof-acars-next"
-              aria-label="Next ACARS message" disabled>ΓÇ║</button>
+              aria-label="Next ACARS message" disabled>›</button>
     </div>
   </div>
 
@@ -535,9 +535,9 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WO├�
       : "Published message";
 
     meta.textContent =
-      stamp + " ┬╖ " +
+      stamp + " · " +
       (index + 1) + " / " + items.length +
-      (stale ? " ┬╖ Feed unavailable; showing cached data" : "");
+      (stale ? " · Feed unavailable; showing cached data" : "");
   }
 
   function move(amount) {
@@ -676,7 +676,7 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WO├�
        href="https://adsb.wo0f.com/"
        target="_blank"
        rel="noopener">
-      Open Full-Screen Map Γåù
+      Open Full-Screen Map ↗
     </a>
     <a href="https://drone.wo0f.com/">Drone Tracker</a>
     <a href="https://adsb.wo0f.com/graphs1090/">Performance Graphs</a>
@@ -686,7 +686,7 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WO├�
 <div class="adsb-map-wrapper">
   <iframe
     src="https://adsb.wo0f.com/"
-    title="WO├ÿF Live ADS-B Aircraft Map"
+    title="WOØF Live ADS-B Aircraft Map"
     loading="lazy"
     allowfullscreen>
   </iframe>
@@ -706,7 +706,7 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WO├�
          hidden>
 
   <div class="adsb-details-heading">
-    1090 MHz ΓÇö Live Aircraft Details
+    1090 MHz — Live Aircraft Details
   </div>
 
   <div class="adsb-details-note" id="adsb-note-1090">
@@ -734,7 +734,7 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WO├�
          hidden>
 
   <div class="adsb-details-heading">
-    978 MHz UAT ΓÇö Live Aircraft Details
+    978 MHz UAT — Live Aircraft Details
   </div>
 
   <div class="adsb-details-note" id="adsb-note-978">
@@ -759,7 +759,7 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WO├�
 
 ## About the Receiving Station
 
-The WO├ÿF ADS-B receiving station is located in **Shoreline, Washington**, monitoring aircraft across the greater Seattle and Puget Sound region.
+The WOØF ADS-B receiving station is located in **Shoreline, Washington**, monitoring aircraft across the greater Seattle and Puget Sound region.
 
 - **1090 MHz:** ADS-B and Mode S
 - **978 MHz:** Universal Access Transceiver (UAT)
@@ -796,7 +796,7 @@ Aircraft visibility depends on altitude, antenna coverage, terrain, and radio pr
 
   function setCard(band, count, status, state, success) {
     el("adsb-count-" + band).textContent =
-      count === null ? "ΓÇö" : count;
+      count === null ? "—" : count;
 
     el("adsb-status-" + band).textContent = status;
 
@@ -811,13 +811,13 @@ Aircraft visibility depends on altitude, antenna coverage, terrain, and radio pr
   function formatNumber(value) {
     if (value === null ||
         value === undefined ||
-        value === "") return "ΓÇö";
+        value === "") return "—";
 
     const n = Number(value);
 
     return Number.isFinite(n)
       ? Math.round(n).toLocaleString()
-      : "ΓÇö";
+      : "—";
   }
 
   function formatAltitude(a) {
@@ -883,7 +883,7 @@ Aircraft visibility depends on altitude, antenna coverage, terrain, and radio pr
       const values = [
         String(a.flight || "").trim() ||
           String(a.hex || "Unknown"),
-        a.t || "ΓÇö",
+        a.t || "—",
         formatAltitude(a),
         formatNumber(a.gs),
         formatNumber(a.seen)
@@ -918,13 +918,13 @@ Aircraft visibility depends on altitude, antenna coverage, terrain, and radio pr
           "[data-adsb-band]"
         ).forEach(b => {
           b.setAttribute("aria-expanded", "false");
-          b.textContent = "Aircraft details Γåô";
+          b.textContent = "Aircraft details ↓";
         });
 
         if (opening) {
           panel.hidden = false;
           button.setAttribute("aria-expanded", "true");
-          button.textContent = "Hide aircraft details Γåæ";
+          button.textContent = "Hide aircraft details ↑";
 
           renderList(band);
 

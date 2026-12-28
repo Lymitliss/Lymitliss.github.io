@@ -1,13 +1,13 @@
 ---
 layout: default
 title: ADS-B Aircraft Tracking
-description: Live 1090 MHz ADS-B and 978 MHz UAT aircraft tracking from the WOØF receiving station in Shoreline, Washington.
+description: Live 1090 MHz ADS-B and 978 MHz UAT aircraft tracking from the WO├ÿF receiving station in Shoreline, Washington.
 permalink: /adsb/
 ---
 
 # ADS-B Aircraft Tracking
 
-Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WOØF receiving station in Shoreline, Washington.
+Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WO├ÿF receiving station in Shoreline, Washington.
 
 <style>
   .adsb-mini-grid {
@@ -236,7 +236,7 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WOØF 
     <div class="adsb-mini-title">1090 MHz ADS-B</div>
 
     <div class="adsb-mini-reading">
-      <strong class="adsb-mini-count" id="adsb-count-1090">—</strong>
+      <strong class="adsb-mini-count" id="adsb-count-1090">ΓÇö</strong>
       <span class="adsb-mini-label">Aircraft / 60 sec</span>
     </div>
 
@@ -251,7 +251,7 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WOØF 
               data-adsb-band="1090"
               aria-controls="adsb-details-1090"
               aria-expanded="false">
-        Aircraft details ↓
+        Aircraft details Γåô
       </button>
     </div>
 
@@ -264,7 +264,7 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WOØF 
     <div class="adsb-mini-title">978 MHz UAT</div>
 
     <div class="adsb-mini-reading">
-      <strong class="adsb-mini-count" id="adsb-count-978">—</strong>
+      <strong class="adsb-mini-count" id="adsb-count-978">ΓÇö</strong>
       <span class="adsb-mini-label">Aircraft / 60 sec</span>
     </div>
 
@@ -279,7 +279,7 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WOØF 
               data-adsb-band="978"
               aria-controls="adsb-details-978"
               aria-expanded="false">
-        Aircraft details ↓
+        Aircraft details Γåô
       </button>
     </div>
 
@@ -290,6 +290,385 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WOØF 
 
 </div>
 
+
+<!-- WOOF WORLDWIDE ACARS READER -->
+
+<style>
+  .woof-acars-reader {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-left: 4px solid #58a6ff;
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin: 16px 0;
+    min-width: 0;
+  }
+
+  .woof-acars-header,
+  .woof-acars-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .woof-acars-title {
+    color: #58a6ff;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .woof-acars-title::before {
+    content: "Γû╕ ";
+    color: #ffd54a;
+  }
+
+  .woof-acars-source,
+  .woof-acars-original {
+    color: #58a6ff;
+    font-size: 0.75rem;
+    text-decoration: none;
+  }
+
+  .woof-acars-message {
+    color: #e6edf3;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    height: 3em;
+    margin: 10px 0;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .woof-acars-meta {
+    color: #8b949e;
+    font-size: 0.72rem;
+    min-width: 0;
+  }
+
+  .woof-acars-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .woof-acars-controls button {
+    background: #21262d;
+    border: 1px solid #30363d;
+    border-radius: 5px;
+    color: #e6edf3;
+    font: inherit;
+    font-size: 0.75rem;
+    min-height: 32px;
+    min-width: 32px;
+    padding: 4px 9px;
+    cursor: pointer;
+  }
+
+  .woof-acars-controls button:hover {
+    border-color: #58a6ff;
+    color: #58a6ff;
+  }
+
+  .woof-acars-controls button:focus-visible {
+    outline: 2px solid #58a6ff;
+    outline-offset: 2px;
+  }
+
+  .woof-acars-controls button:disabled {
+    opacity: .4;
+    cursor: default;
+  }
+
+  @media (max-width: 620px) {
+    .woof-acars-reader {
+      padding: 10px 12px;
+    }
+
+    .woof-acars-message {
+      height: 4.5em;
+      -webkit-line-clamp: 3;
+    }
+
+    .woof-acars-controls button {
+      min-height: 36px;
+      min-width: 36px;
+    }
+  }
+</style>
+
+<div class="woof-acars-reader"
+     role="region"
+     aria-labelledby="woof-acars-title">
+
+  <div class="woof-acars-header">
+    <div class="woof-acars-title" id="woof-acars-title">
+      ACARS Worldwide
+    </div>
+
+    <a class="woof-acars-source"
+       href="https://acarsdrama.com/"
+       target="_blank"
+       rel="noopener noreferrer">
+      ACARS Drama Γåù
+    </a>
+  </div>
+
+  <div class="woof-acars-message" id="woof-acars-message">
+    Loading published worldwide messagesΓÇª
+  </div>
+
+  <div class="woof-acars-footer">
+    <div>
+      <div class="woof-acars-meta" id="woof-acars-meta">
+        Connecting to published feed
+      </div>
+      <a class="woof-acars-original"
+         id="woof-acars-original"
+         href="https://live.acarsdrama.com/@acarsdrama"
+         target="_blank"
+         rel="noopener noreferrer">
+        Read original Γåù
+      </a>
+    </div>
+
+    <div class="woof-acars-controls">
+      <button type="button" id="woof-acars-prev"
+              aria-label="Previous ACARS message" disabled>ΓÇ╣</button>
+
+      <button type="button" id="woof-acars-pause"
+              aria-label="Pause message rotation">Pause</button>
+
+      <button type="button" id="woof-acars-next"
+              aria-label="Next ACARS message" disabled>ΓÇ║</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const FEED = "https://live.acarsdrama.com/@acarsdrama.rss";
+  const SOURCE = "https://live.acarsdrama.com/@acarsdrama";
+  const REFRESH_MS = 60000;
+  const ROTATE_MS = 10000;
+
+  const message = document.getElementById("woof-acars-message");
+  const meta = document.getElementById("woof-acars-meta");
+  const original = document.getElementById("woof-acars-original");
+  const prev = document.getElementById("woof-acars-prev");
+  const next = document.getElementById("woof-acars-next");
+  const pause = document.getElementById("woof-acars-pause");
+
+  let items = [];
+  let index = 0;
+  let updating = false;
+  let stale = false;
+  let lastAttempt = 0;
+  let rotation = null;
+
+  let playing = !window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  function plainText(html) {
+    const template = document.createElement("template");
+    template.innerHTML = html;
+
+    template.content.querySelectorAll(
+      "script,style,iframe,object,embed,img,svg,video,audio"
+    ).forEach(el => el.remove());
+
+    template.content.querySelectorAll(
+      "br,p,div,li"
+    ).forEach(el => el.append(" "));
+
+    return template.content.textContent
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 400);
+  }
+
+  function safeLink(value) {
+    try {
+      const url = new URL(value);
+
+      if (
+        url.protocol === "https:" &&
+        ["live.acarsdrama.com", "acarsdrama.com"]
+          .includes(url.hostname)
+      ) {
+        return url.href;
+      }
+    } catch (_) {}
+
+    return SOURCE;
+  }
+
+  function render() {
+    prev.disabled = items.length < 2;
+    next.disabled = items.length < 2;
+
+    if (!items.length) return;
+
+    const item = items[index];
+
+    // Published content is rendered strictly as text.
+    message.textContent = item.text;
+    original.href = item.link;
+
+    const date = new Date(item.date);
+    const stamp = Number.isFinite(date.getTime())
+      ? date.toLocaleString("en-US", {
+          timeZone: "America/Los_Angeles",
+          month: "short",
+          day: "numeric",
+          hour: "numeric",
+          minute: "2-digit"
+        }) + " PT"
+      : "Published message";
+
+    meta.textContent =
+      stamp + " ┬╖ " +
+      (index + 1) + " / " + items.length +
+      (stale ? " ┬╖ Feed unavailable; showing cached data" : "");
+  }
+
+  function move(amount) {
+    if (!items.length) return;
+
+    index = (index + amount + items.length) % items.length;
+    render();
+  }
+
+  function configureRotation() {
+    clearInterval(rotation);
+
+    pause.textContent = playing ? "Pause" : "Play";
+    pause.setAttribute(
+      "aria-label",
+      playing ? "Pause message rotation" : "Resume message rotation"
+    );
+
+    if (playing) {
+      rotation = setInterval(function () {
+        if (!document.hidden) move(1);
+      }, ROTATE_MS);
+    }
+  }
+
+  async function refresh() {
+    if (document.hidden || updating) return;
+
+    updating = true;
+    lastAttempt = Date.now();
+
+    const controller = new AbortController();
+    const timeout = setTimeout(
+      () => controller.abort(), 10000
+    );
+
+    try {
+      const response = await fetch(FEED, {
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        signal: controller.signal
+      });
+
+      if (!response.ok) {
+        throw new Error("Feed unavailable");
+      }
+
+      const text = await response.text();
+
+      if (text.length > 1000000) {
+        throw new Error("Unexpected feed size");
+      }
+
+      const xml = new DOMParser()
+        .parseFromString(text, "application/xml");
+
+      if (xml.querySelector("parsererror")) {
+        throw new Error("Invalid RSS feed");
+      }
+
+      const incoming = Array.from(
+        xml.querySelectorAll("channel > item")
+      ).slice(0, 20).map(function (item) {
+        return {
+          id: item.querySelector("guid")?.textContent || "",
+          text: plainText(
+            item.querySelector("description")?.textContent || ""
+          ),
+          date: item.querySelector("pubDate")?.textContent || "",
+          link: safeLink(
+            item.querySelector("link")?.textContent || ""
+          )
+        };
+      }).filter(item => item.text);
+
+      if (!incoming.length) {
+        throw new Error("No published messages available");
+      }
+
+      const previous = items[index]?.id;
+
+      items = incoming;
+      index = items.findIndex(
+        item => previous && item.id === previous
+      );
+
+      if (index < 0) index = 0;
+
+      stale = false;
+      render();
+
+    } catch (error) {
+      stale = true;
+
+      if (items.length) {
+        render();
+      } else {
+        message.textContent =
+          "Published ACARS messages temporarily unavailable.";
+        meta.textContent = "Retrying automatically";
+      }
+
+    } finally {
+      clearTimeout(timeout);
+      updating = false;
+    }
+  }
+
+  prev.addEventListener("click", () => move(-1));
+  next.addEventListener("click", () => move(1));
+
+  pause.addEventListener("click", function () {
+    playing = !playing;
+    configureRotation();
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden &&
+        Date.now() - lastAttempt >= REFRESH_MS) {
+      refresh();
+    }
+  });
+
+  configureRotation();
+  refresh();
+  setInterval(refresh, REFRESH_MS);
+})();
+</script>
+
+<!-- END WOOF WORLDWIDE ACARS READER -->
+
 <div class="adsb-map-heading">
   <span class="adsb-map-title">Live Aircraft Map</span>
   <nav class="woof-related-links" aria-label="Aircraft tracking tools">
@@ -297,7 +676,7 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WOØF 
        href="https://adsb.wo0f.com/"
        target="_blank"
        rel="noopener">
-      Open Full-Screen Map ↗
+      Open Full-Screen Map Γåù
     </a>
     <a href="https://drone.wo0f.com/">Drone Tracker</a>
     <a href="https://adsb.wo0f.com/graphs1090/">Performance Graphs</a>
@@ -307,7 +686,7 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WOØF 
 <div class="adsb-map-wrapper">
   <iframe
     src="https://adsb.wo0f.com/"
-    title="WOØF Live ADS-B Aircraft Map"
+    title="WO├ÿF Live ADS-B Aircraft Map"
     loading="lazy"
     allowfullscreen>
   </iframe>
@@ -327,7 +706,7 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WOØF 
          hidden>
 
   <div class="adsb-details-heading">
-    1090 MHz — Live Aircraft Details
+    1090 MHz ΓÇö Live Aircraft Details
   </div>
 
   <div class="adsb-details-note" id="adsb-note-1090">
@@ -355,7 +734,7 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WOØF 
          hidden>
 
   <div class="adsb-details-heading">
-    978 MHz UAT — Live Aircraft Details
+    978 MHz UAT ΓÇö Live Aircraft Details
   </div>
 
   <div class="adsb-details-note" id="adsb-note-978">
@@ -380,7 +759,7 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WOØF 
 
 ## About the Receiving Station
 
-The WOØF ADS-B receiving station is located in **Shoreline, Washington**, monitoring aircraft across the greater Seattle and Puget Sound region.
+The WO├ÿF ADS-B receiving station is located in **Shoreline, Washington**, monitoring aircraft across the greater Seattle and Puget Sound region.
 
 - **1090 MHz:** ADS-B and Mode S
 - **978 MHz:** Universal Access Transceiver (UAT)
@@ -417,7 +796,7 @@ Aircraft visibility depends on altitude, antenna coverage, terrain, and radio pr
 
   function setCard(band, count, status, state, success) {
     el("adsb-count-" + band).textContent =
-      count === null ? "—" : count;
+      count === null ? "ΓÇö" : count;
 
     el("adsb-status-" + band).textContent = status;
 
@@ -432,13 +811,13 @@ Aircraft visibility depends on altitude, antenna coverage, terrain, and radio pr
   function formatNumber(value) {
     if (value === null ||
         value === undefined ||
-        value === "") return "—";
+        value === "") return "ΓÇö";
 
     const n = Number(value);
 
     return Number.isFinite(n)
       ? Math.round(n).toLocaleString()
-      : "—";
+      : "ΓÇö";
   }
 
   function formatAltitude(a) {
@@ -504,7 +883,7 @@ Aircraft visibility depends on altitude, antenna coverage, terrain, and radio pr
       const values = [
         String(a.flight || "").trim() ||
           String(a.hex || "Unknown"),
-        a.t || "—",
+        a.t || "ΓÇö",
         formatAltitude(a),
         formatNumber(a.gs),
         formatNumber(a.seen)
@@ -539,13 +918,13 @@ Aircraft visibility depends on altitude, antenna coverage, terrain, and radio pr
           "[data-adsb-band]"
         ).forEach(b => {
           b.setAttribute("aria-expanded", "false");
-          b.textContent = "Aircraft details ↓";
+          b.textContent = "Aircraft details Γåô";
         });
 
         if (opening) {
           panel.hidden = false;
           button.setAttribute("aria-expanded", "true");
-          button.textContent = "Hide aircraft details ↑";
+          button.textContent = "Hide aircraft details Γåæ";
 
           renderList(band);
 

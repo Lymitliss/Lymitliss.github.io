@@ -456,7 +456,7 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WOØF 
 
   const FEED = "https://live.acarsdrama.com/@acarsdrama.rss";
   const SOURCE = "https://live.acarsdrama.com/@acarsdrama";
-  const REFRESH_MS = 60000;
+  const REFRESH_MS = 30000;
   const ROTATE_MS = 10000;
 
   const message = document.getElementById("woof-acars-message");
@@ -471,6 +471,9 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WOØF 
   let updating = false;
   let stale = false;
   let lastAttempt = 0;
+  let lastSuccess = 0;
+  let held = null;
+  let newWhilePaused = false;
   let rotation = null;
 
   let playing = !window.matchMedia(
@@ -512,12 +515,12 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WOØF 
   }
 
   function render() {
-    prev.disabled = items.length < 2;
-    next.disabled = items.length < 2;
+    prev.disabled = items.length < 2 && !held;
+    next.disabled = items.length < 2 && !held;
 
     if (!items.length) return;
 
-    const item = items[index];
+    const item = held || items[index];
 
     // Published content is rendered strictly as text.
     message.textContent = item.text;
@@ -534,16 +537,31 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WOØF 
         }) + " PT"
       : "Published message";
 
+    const updated = lastSuccess
+      ? " · Last updated " + new Date(lastSuccess).toLocaleTimeString("en-US", {
+          timeZone: "America/Los_Angeles",
+          hour: "numeric",
+          minute: "2-digit",
+          second: "2-digit"
+        }) + " PT"
+      : "";
+
     meta.textContent =
       stamp + " · " +
-      (index + 1) + " / " + items.length +
+      (held ? "Paused (older message)" : (index + 1) + " / " + items.length) +
+      updated +
       (stale ? " · Feed unavailable; showing cached data" : "");
   }
 
   function move(amount) {
     if (!items.length) return;
 
-    index = (index + amount + items.length) % items.length;
+    if (held) {
+      held = null;
+      index = amount > 0 ? 0 : items.length - 1;
+    } else {
+      index = (index + amount + items.length) % items.length;
+    }
     render();
   }
 
@@ -577,6 +595,7 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WOØF 
     try {
       const response = await fetch(FEED, {
         credentials: "omit",
+        cache: "no-cache",
         referrerPolicy: "no-referrer",
         signal: controller.signal
       });
@@ -617,15 +636,34 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WOØF 
         throw new Error("No published messages available");
       }
 
-      const previous = items[index]?.id;
+      const previous = held || items[index];
+      const hasNew = incoming[0].id !== items[0]?.id;
+
+      if (!playing && previous && hasNew) {
+        newWhilePaused = true;
+      }
 
       items = incoming;
-      index = items.findIndex(
-        item => previous && item.id === previous
+      const retained = items.findIndex(
+        item => previous && previous.id && item.id === previous.id
       );
 
-      if (index < 0) index = 0;
+      if (playing && hasNew) {
+        held = null;
+        index = 0;
+        configureRotation();
+      } else if (retained >= 0) {
+        held = null;
+        index = retained;
+      } else if (!playing && previous) {
+        held = previous;
+        index = 0;
+      } else {
+        held = null;
+        index = 0;
+      }
 
+      lastSuccess = Date.now();
       stale = false;
       render();
 
@@ -651,6 +689,12 @@ Live aircraft tracking on **1090 MHz ADS-B** and **978 MHz UAT** from the WOØF 
 
   pause.addEventListener("click", function () {
     playing = !playing;
+    if (playing && (held || newWhilePaused)) {
+      held = null;
+      newWhilePaused = false;
+      index = 0;
+      render();
+    }
     configureRotation();
   });
 

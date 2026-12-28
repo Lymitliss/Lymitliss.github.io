@@ -344,3 +344,13 @@ permalink: /weather/
 </div>
 
 <script src="{{ '/assets/weather-dashboard.js?v=6' | relative_url }}"></script>
+
+<!-- WOOF_PHASE2_CONTENT -->
+
+<section class="station-card">
+  <h3>Related Pages</h3>
+  <ul class="station-list">
+    <li><a href="/hf-radio/">HF Radio</a></li>
+    <li><a href="/sdr/">SDR and Live Listening</a></li>
+  </ul>
+</section>

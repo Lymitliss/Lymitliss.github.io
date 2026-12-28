@@ -359,3 +359,14 @@ permalink: /hf-radio/
     <li><span class="station-label">Best practice:</span> Treat these frequencies as starting points, then tune around them to find real activity.</li>
   </ul>
 </div>
+
+<!-- WOOF_PHASE2_CONTENT -->
+
+<section class="station-card">
+  <h3>Related Pages</h3>
+  <ul class="station-list">
+    <li><a href="/weather/">Weather and Propagation</a></li>
+    <li><a href="/sdr/">SDR and Live Listening</a></li>
+    <li><a href="/station-information/">Station Information</a></li>
+  </ul>
+</section>

@@ -723,3 +723,15 @@ Aircraft visibility depends on altitude, antenna coverage, terrain, and radio pr
   }
 })();
 </script>
+
+<!-- WOOF_PHASE2_CONTENT -->
+
+<section class="station-card">
+  <h3>Aircraft Tracking and Receiver Performance</h3>
+  <div class="woof-related-links">
+    <a href="https://adsb.wo0f.com/">ADS-B Aircraft Tracker</a>
+    <a href="https://adsb.wo0f.com/graphs1090/">Performance Graphs</a>
+    <a href="https://drone.wo0f.com/">Drone Tracker</a>
+    <a href="/station-information/">Station Information</a>
+  </div>
+</section>

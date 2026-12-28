@@ -163,3 +163,14 @@ permalink: /vhf-uhf-radio/
     <li><span class="station-label">Best practice:</span> Listen first, learn local usage patterns, and then decide which machines deserve prime memory slots in your radio.</li>
   </ul>
 </div>
+
+<!-- WOOF_PHASE2_CONTENT -->
+
+<section class="station-card">
+  <h3>Related Pages</h3>
+  <ul class="station-list">
+    <li><a href="/station-information/">Station Information</a></li>
+    <li><a href="/sdr/">SDR and Live Listening</a></li>
+    <li><a href="/mesh-radio/">Mesh Radio</a></li>
+  </ul>
+</section>

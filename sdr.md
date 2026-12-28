@@ -47,3 +47,15 @@ permalink: /sdr/
     If you check out the stream, let me know how it’s working and what you’re able to hear from your location.
   </p>
 </div>
+
+<!-- WOOF_PHASE2_CONTENT -->
+
+<section class="station-card">
+  <h3>Related Pages</h3>
+  <ul class="station-list">
+    <li><a href="/hf-radio/">HF Radio</a></li>
+    <li><a href="/vhf-uhf-radio/">VHF/UHF Radio</a></li>
+    <li><a href="/weather/">Weather and Propagation</a></li>
+    <li><a href="/station-information/">Station Information</a></li>
+  </ul>
+</section>

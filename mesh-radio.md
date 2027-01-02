@@ -22,9 +22,9 @@ permalink: /mesh-radio/
   </p>
   <p>
     In the Puget Sound area, both protocols are active and worth experimenting with. Meshtastic
-    is the more broadly adopted ecosystem with a large hardware and software footprint, while
-    MeshCore has been gaining attention for its routing behavior, secure messaging focus, and
-    repeater-oriented deployments.
+    has a broad hardware and software ecosystem, while MeshCore emphasizes directed messaging,
+    dedicated repeaters, and routing-focused deployments. Although many of the same radios
+    support either firmware, the two protocols are not directly interoperable.
   </p>
 </div>
 
@@ -46,9 +46,9 @@ permalink: /mesh-radio/
           <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Secure off-grid messaging, signed adverts, selective forwarding, and repeater-oriented experimentation.</td>
         </tr>
         <tr>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;"><strong>US primary frequency</strong></td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">906.875 MHz</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">910.525 MHz</td>
+          <td style="padding: 10px; border-bottom: 1px solid #1f2933;"><strong>Puget Sound mesh frequency</strong></td>
+          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">906.875 MHz (LongFast)</td>
+          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">910.525 MHz (MeshCore)</td>
         </tr>
         <tr>
           <td style="padding: 10px; border-bottom: 1px solid #1f2933;"><strong>Ease of entry</strong></td>
@@ -85,8 +85,14 @@ permalink: /mesh-radio/
     </li>
     <li>
       <span class="station-label">MeshCore:</span>
-      Strong focus on secure off-grid messaging, signed adverts, selective forwarding/repeater logic,
-      and a growing companion app ecosystem across mobile, desktop, and web.
+      Off-grid direct and group messaging, signed node adverts, dedicated repeater and room-server roles,
+      and companion apps across mobile, desktop, and web.
+    </li>
+    <li>
+      <span class="station-label">Routing:</span>
+      Meshtastic generally uses managed flooding with a configurable hop limit. MeshCore uses flooding
+      to discover routes and can use learned or manually specified repeater paths for direct routing.
+      MeshCore companions, repeaters, and room servers serve different roles.
     </li>
     <li>
       <span class="station-label">Best fit for Meshtastic:</span>
@@ -106,34 +112,86 @@ permalink: /mesh-radio/
 </div>
 
 <div class="station-card">
-  <h3 class="mesh-title">Default US Settings</h3>
+  <h3 class="mesh-title">US and Puget Sound Radio Settings</h3>
   <ul class="station-list">
     <li>
-      <span class="station-label">Meshtastic (US default public mesh):</span>
-      Region <strong>US</strong>, modem preset typically <strong>LONG_FAST</strong>, default public mesh
-      center frequency <strong>906.875 MHz</strong>.
+      <span class="station-label">Meshtastic (Puget Sound LongFast):</span>
+      Region <strong>US</strong>, modem preset <strong>LONG_FAST</strong>, frequency slot <strong>20</strong>,
+      center frequency <strong>906.875 MHz</strong>, bandwidth <strong>250 kHz</strong>,
+      spreading factor <strong>11</strong>, and coding rate <strong>4/5</strong>.
     </li>
     <li>
-      <span class="station-label">Meshtastic notes:</span>
-      The default public mesh depends on matching regional LoRa settings and the default channel behavior.
-      Many local groups intentionally stay on the default public mesh, while others move to a different preset
-      or channel for local optimization.
+      <span class="station-label">Meshtastic firmware default:</span>
+      Beginning with the 2.8 firmware series, selecting the US region on the radio itself during
+      initial setup can select <strong>Long Turbo</strong> (908.750 MHz, slot 14) instead of
+      LongFast. Existing configurations are not automatically switched. Match your local mesh's
+      settings rather than assuming that the firmware default is the local standard.
     </li>
     <li>
-      <span class="station-label">MeshCore (US common setting):</span>
-      Common US primary frequency <strong>910.525 MHz</strong>.
-    </li>
-    <li>
-      <span class="station-label">MeshCore (common US preset references):</span>
-      Frequency <strong>910.525 MHz</strong>, bandwidth <strong>62.5 kHz</strong>, spreading factor <strong>7</strong>,
-      coding rate <strong>5</strong>.
+      <span class="station-label">MeshCore (Puget Sound):</span>
+      Frequency <strong>910.525 MHz</strong>, bandwidth <strong>62.5 kHz</strong>,
+      spreading factor <strong>7</strong>, and coding rate <strong>4/5</strong> (shown as 5 in MeshCore).
+      These are the common USA settings, formerly listed as USA/Canada (Recommended).
+      Newer apps have separate USA and Canada presets with the same RF parameters.
+      The <a class="accent-link" href="https://meshcore.ca/">Canada preset</a> defaults
+      to 3-byte path hashes; check your local network's recommendation before changing yours.
     </li>
     <li>
       <span class="station-label">Important:</span>
-      Mesh settings can vary by local group. The values above are good starting points, but local coordination
-      matters more than defaults if you want to join an active area mesh.
+      Mesh settings can vary by local group. Match the region, RF settings, and appropriate channel
+      configuration for the network you want to join.
     </li>
   </ul>
+  <p>
+    Local configuration:
+    <a class="accent-link" href="https://pugetmesh.org/meshtastic/config/">Puget Mesh Meshtastic settings</a>
+    &middot;
+    <a class="accent-link" href="https://pugetmesh.org/meshcore/">Puget Mesh MeshCore settings</a>.
+    For changes to Meshtastic defaults, see
+    <a class="accent-link" href="https://meshtastic.org/blog/finding-your-local-mesh/">Meshtastic's guide to finding your local mesh</a>.
+  </p>
+</div>
+
+<div class="station-card">
+  <h3 class="mesh-title">MeshCore: 1-, 2-, and 3-Byte Path Hashes</h3>
+  <p>
+    MeshCore identifies each repeater in a packet's routing path using a short prefix of
+    its public key. Longer path hashes make it easier to distinguish repeaters whose shorter
+    prefixes match, but add bytes to each hop and can increase airtime. The following are the documented
+    maximum flood path lengths; actual routes may be shorter.
+  </p>
+  <ul class="station-list">
+    <li>
+      <span class="station-label">1 byte (2 hex digits):</span>
+      256 possible prefixes, up to 64 hops. Choose this for the best compatibility with older
+      repeaters, the smallest path overhead, or when very long routes are needed.
+      Duplicate prefixes are more common in larger networks.
+    </li>
+    <li>
+      <span class="station-label">2 bytes (4 hex digits):</span>
+      65,536 possible prefixes, up to 32 hops. A good middle ground for updated meshes:
+      fewer ambiguous repeater identities while retaining more hop capacity than 3-byte mode.
+    </li>
+    <li>
+      <span class="station-label">3 bytes (6 hex digits):</span>
+      16,777,216 possible prefixes, up to 21 hops. Useful in dense or interconnected meshes
+      where distinguishing repeaters matters most and normal routes fit within that limit.
+      This is especially helpful for route tracing, live maps, and network analysis.
+    </li>
+  </ul>
+  <p>
+    <strong>Compatibility:</strong> Repeaters must run MeshCore firmware 1.14 or newer to
+    forward multibyte packets; older repeaters silently drop them. The sender selects the
+    path hash size. A repeater's <code>path.hash.mode</code> setting (0, 1, or 2) controls
+    its own adverts, not which supported packet sizes it forwards. Companions can select
+    their message path hash size in the app settings. Check your local mesh before switching.
+  </p>
+  <p>
+    Longer path hashes reduce identity ambiguity, not RF interference, and do not increase
+    transmitter range or encryption strength. For more information, see the
+    <a class="accent-link" href="https://docs.meshcore.io/faq/">MeshCore FAQ</a> and
+    <a class="accent-link" href="https://docs.meshcore.io/cli_commands/">MeshCore CLI reference</a>.
+  </p>
 </div>
 
 <div class="station-card">
@@ -160,6 +218,8 @@ permalink: /mesh-radio/
       Attractive for low-power builds and compact node deployments.
     </li>
   </ul>
+  <p>See the <a class="accent-link" href="https://meshtastic.org/docs/hardware/devices/">current Meshtastic supported hardware list</a>
+    before buying or flashing a radio.</p>
 </div>
 
 <div class="station-card">
@@ -182,10 +242,12 @@ permalink: /mesh-radio/
       Supported and attractive where lower power draw matters.
     </li>
     <li>
-      <span class="station-label">Seeed T1000-E / T1000 class devices:</span>
-      Also represented in current MeshCore hardware references.
+      <span class="station-label">Seeed SenseCAP T1000-E:</span>
+      A compact tracker-style device supported by MeshCore.
     </li>
   </ul>
+  <p>For the latest board and firmware support, see the
+    <a class="accent-link" href="https://flasher.meshcore.io/">MeshCore firmware flasher</a>.</p>
 </div>
 
 <div class="station-card">
@@ -205,7 +267,8 @@ permalink: /mesh-radio/
     </li>
     <li>
       <span class="station-label">Rokland 5.8 dBi 915 MHz outdoor omni:</span>
-      Very common for fixed nodes and rooftop/outdoor deployments.
+      A common fixed-node and rooftop option. Higher-gain omnidirectional antennas
+      typically have a narrower vertical radiation pattern, so terrain and mounting height matter.
     </li>
     <li>
       <span class="station-label">RAK fiberglass outdoor LoRa antennas:</span>
@@ -233,8 +296,9 @@ permalink: /mesh-radio/
     </li>
     <li>
       <span class="station-label">Real-world advice:</span>
-      Antenna placement usually matters most, antenna quality comes next, and filters become especially
-      valuable once you start pushing range or dealing with a noisy site.
+      Antenna placement, a suitable antenna, and low-loss feedline are important.
+      Choose a filter that passes your operating frequency; it can reduce out-of-band interference
+      but cannot remove signals occupying the same channel and can introduce insertion loss.
     </li>
   </ul>
 </div>
@@ -242,15 +306,26 @@ permalink: /mesh-radio/
 <div class="station-card">
   <h3 class="mesh-title">MeshCore Hashtag Channels</h3>
   <p>
-    The <a href="https://analyzer.wo0f.com/channels" class="accent-link">WOØF MeshCore Analyzer</a>
-    is configured to decode 194 channels. The following list uses the same nine categories
-    as the Analyzer, with channels alphabetized within each category.
-    Channel inclusion does not indicate current activity.
+    The following directory lists 194 channel entries, including the built-in Public channel,
+    in nine categories as configured for the
+    <a href="https://analyzer.wo0f.com/channels" class="accent-link">WOØF MeshCore Analyzer</a>
+    when this list was compiled. Channel inclusion does not indicate current activity;
+    visit the Analyzer to see observed messages.
   </p>
   <p>
     Hashtag channel names are case-sensitive when deriving encryption keys. Use the exact
-    capitalization shown below when adding a hashtag channel. The default Public channel
-    uses the built-in public channel key.
+    capitalization shown below when adding a hashtag channel. The built-in Public channel
+    is listed as #public here; select the existing Public channel rather than creating a new
+    hashtag channel with that name.
+  </p>
+  <p>
+    <strong>Privacy:</strong> Treat Public and named hashtag channels as public conversations:
+    anyone who knows or guesses a hashtag can derive its key, and these messages can be
+    displayed by public analyzers. For private communication, use direct messages or a
+    private channel with a securely shared secret key. See the
+    <a class="accent-link" href="https://docs.meshcore.io/companion_protocol/#channel-management">MeshCore channel documentation</a>.
+    Mesh radio is not a substitute
+    for emergency services or a guaranteed life-critical communications system.
   </p>
 
   <p><strong>British Columbia (6)</strong></p>
@@ -494,7 +569,7 @@ permalink: /mesh-radio/
     <li>
       <span class="station-label">Choose MeshCore if:</span>
       You want to explore its secure messaging model, signed adverts, selective repeater behavior,
-      and the growing ecosystem around MeshOS and related tools.
+      dedicated repeaters, and the growing ecosystem of companion apps and network-analysis tools.
     </li>
     <li>
       <span class="station-label">Best answer for many hobbyists:</span>

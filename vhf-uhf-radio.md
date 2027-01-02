@@ -6,23 +6,51 @@ permalink: /vhf-uhf-radio/
 
 ## VHF/UHF Radio
 
-<div class="station-card">
+<section class="station-card">
   <h3>Overview</h3>
-  <p>
-    This page collects some of the most popular Seattle-area voice repeaters that are useful for day-to-day
-    listening and local operating. The focus here is practical analog voice coverage in and around Seattle,
-    Shoreline, and the broader Puget Sound metro area.
-  </p>
-  <p>
-    Repeaters and usage patterns can change over time, but the list below is a solid working starting point
-    for local monitoring and programming.
-  </p>
-</div>
 
-<link rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-      crossorigin="">
+  <p>
+    VHF and UHF amateur radio provide reliable local and regional
+    communications throughout the Seattle metropolitan area and
+    surrounding Pacific Northwest.
+  </p>
+
+  <p>
+    The 2-meter (144–148 MHz), 1.25-meter (222–225 MHz), and
+    70-centimeter (420–450 MHz) amateur radio bands support
+    repeater communications, simplex contacts, emergency
+    communications, digital modes, and satellite operations.
+  </p>
+
+  <p>
+    Amateur radio operators can also communicate through the
+    International Space Station (ISS), which carries an FM
+    cross-band repeater and supports other amateur radio
+    activities, including APRS packet communications and
+    occasional astronaut contacts.
+  </p>
+
+  <p>
+    This page provides live ISS orbital tracking, amateur
+    radio operating information for the ISS, selected
+    Seattle-area repeaters, and common regional simplex
+    frequencies.
+  </p>
+
+  <ul class="station-list">
+    <li><a href="#woof-iss-tracker">Live ISS Tracker</a></li>
+    <li><a href="#woof-iss-radio">ISS Amateur Radio Operations</a></li>
+    <li><a href="#local-repeaters">Local VHF/UHF Repeaters</a></li>
+    <li><a href="#simplex-frequencies">Simplex Frequencies</a></li>
+  </ul>
+</section>
+
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+  crossorigin=""
+>
 
 <style>
   #woof-iss-tracker .iss-stats {
@@ -42,7 +70,7 @@ permalink: /vhf-uhf-radio/
   #woof-iss-tracker .iss-stat span {
     display: block;
     color: #9ca3af;
-    font-size: .78rem;
+    font-size: 0.78rem;
   }
 
   #woof-iss-tracker .iss-stat strong {
@@ -91,7 +119,7 @@ permalink: /vhf-uhf-radio/
     flex-wrap: wrap;
     gap: 8px 20px;
     margin: 12px 0;
-    font-size: .85rem;
+    font-size: 0.85rem;
   }
 
   #woof-iss-tracker .iss-sample {
@@ -111,7 +139,7 @@ permalink: /vhf-uhf-radio/
   }
 
   #woof-iss-tracker .iss-status {
-    font-size: .82rem;
+    font-size: 0.82rem;
     color: #9ca3af;
   }
 
@@ -122,43 +150,64 @@ permalink: /vhf-uhf-radio/
     box-shadow: 0 0 12px #58a6ff;
   }
 
-  #woof-iss-radio .iss-frequency-table {
+  .woof-radio-table-wrap {
     width: 100%;
-    border-collapse: collapse;
-    font-size: .95rem;
+    overflow-x: auto;
+    margin: 14px 0;
   }
 
-  #woof-iss-radio .iss-frequency-table th {
+  .woof-radio-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .woof-radio-table th,
+  .woof-radio-table td {
+    padding: 10px 12px;
     text-align: left;
-    padding: 10px;
-    border-bottom: 1px solid #30363d;
+    border: 1px solid #30363d;
+  }
+
+  .woof-radio-table th {
+    background: #161b22;
     color: #58a6ff;
     white-space: nowrap;
   }
 
-  #woof-iss-radio .iss-frequency-table td {
-    padding: 10px;
-    border-bottom: 1px solid #1f2933;
+  .woof-radio-table td {
     vertical-align: top;
   }
 
-  #woof-iss-radio .iss-subtitle {
-    color: #58a6ff;
-    margin-top: 24px;
-    margin-bottom: 10px;
+  .woof-radio-table tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.025);
   }
 
-  #woof-iss-radio .iss-notice {
-    border-left: 3px solid #eab308;
-    background: rgba(234, 179, 8, .06);
+  .woof-radio-note {
+    color: #9ca3af;
+    font-size: 0.85rem;
+  }
+
+  .woof-radio-callout {
     padding: 12px 15px;
-    margin: 16px 0;
+    margin: 15px 0;
+    border-left: 3px solid #eab308;
     border-radius: 4px;
+    background: rgba(234, 179, 8, 0.06);
   }
 
   @media (max-width: 600px) {
     #woof-iss-map {
       height: 340px;
+    }
+
+    .woof-radio-table {
+      font-size: 0.82rem;
+    }
+
+    .woof-radio-table th,
+    .woof-radio-table td {
+      padding: 8px;
     }
   }
 </style>
@@ -167,8 +216,9 @@ permalink: /vhf-uhf-radio/
   <h3>Live ISS Tracker</h3>
 
   <p>
-    Track the International Space Station and its estimated radio
-    coverage footprint as it orbits Earth.
+    Follow the current position of the International Space
+    Station, its recent orbital path, predicted trajectory,
+    and estimated radio coverage footprint.
   </p>
 
   <div class="iss-stats">
@@ -178,7 +228,7 @@ permalink: /vhf-uhf-radio/
     </div>
 
     <div class="iss-stat">
-      <span>Orbital speed</span>
+      <span>Orbital Speed</span>
       <strong id="woof-iss-speed">—</strong>
     </div>
 
@@ -188,12 +238,12 @@ permalink: /vhf-uhf-radio/
     </div>
 
     <div class="iss-stat">
-      <span>Seattle elevation</span>
+      <span>Seattle Elevation</span>
       <strong id="woof-iss-elevation">—</strong>
     </div>
 
     <div class="iss-stat">
-      <span>Seattle radio horizon</span>
+      <span>Seattle Radio Horizon</span>
       <strong id="woof-iss-range">—</strong>
     </div>
   </div>
@@ -202,53 +252,65 @@ permalink: /vhf-uhf-radio/
     <button type="button" id="woof-iss-world">
       World view
     </button>
+
     <button type="button" id="woof-iss-center">
       Locate ISS
     </button>
+
     <button type="button" id="woof-iss-seattle">
       Seattle
     </button>
   </div>
 
-  <div id="woof-iss-map"
-       aria-label="Interactive International Space Station tracking map">
-  </div>
+  <div
+    id="woof-iss-map"
+    aria-label="Interactive International Space Station tracking map"
+  ></div>
 
   <div class="iss-legend">
     <span>
-      <span class="iss-sample"></span>Recent path
+      <span class="iss-sample"></span>
+      Recent path
     </span>
+
     <span>
-      <span class="iss-sample iss-future"></span>Predicted path
+      <span class="iss-sample iss-future"></span>
+      Predicted path
     </span>
+
     <span>
-      <span class="iss-sample iss-footprint"></span>Radio horizon
+      <span class="iss-sample iss-footprint"></span>
+      Radio horizon
     </span>
   </div>
 
-  <p id="woof-iss-status" class="iss-status" role="status">
+  <p
+    id="woof-iss-status"
+    class="iss-status"
+    role="status"
+  >
     Loading ISS orbital data...
   </p>
 
   <p class="iss-status">
-    Orbital data: Where the ISS at?
-    Updates every 15 seconds while viewing the tracker.
-    Radio coverage is estimated and does not indicate
-    whether the onboard amateur radio is active.
+    Orbital data: Where the ISS at? Updates every 15 seconds
+    while viewing the tracker. Radio coverage is estimated
+    and does not indicate whether the onboard amateur radio
+    is active.
   </p>
 </section>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-        crossorigin="">
-</script>
+<script
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+  crossorigin=""
+></script>
 
 <script>
 (function () {
   "use strict";
 
   const get = id => document.getElementById(id);
-
   const tracker = get("woof-iss-tracker");
   const status = get("woof-iss-status");
 
@@ -297,7 +359,10 @@ permalink: /vhf-uhf-radio/
   function worldView() {
     map.fitBounds(
       [[-70, -180], [70, 180]],
-      { padding: [8, 8], animate: false }
+      {
+        padding: [8, 8],
+        animate: false
+      }
     );
   }
 
@@ -325,7 +390,7 @@ permalink: /vhf-uhf-radio/
 
   L.circleMarker(SEATTLE, {
     radius: 5,
-    color: "#fff",
+    color: "#ffffff",
     weight: 2,
     fillColor: "#22c55e",
     fillOpacity: 1
@@ -365,19 +430,24 @@ permalink: /vhf-uhf-radio/
       if (Math.abs(difference) > 180) {
         const boundary = difference > 180 ? -180 : 180;
 
-        const adjusted = next[1] +
-          (difference > 180 ? -360 : 360);
+        const adjusted =
+          next[1] + (difference > 180 ? -360 : 360);
 
-        const fraction = (boundary - previous[1]) /
+        const fraction =
+          (boundary - previous[1]) /
           (adjusted - previous[1]);
 
-        const latitude = previous[0] +
+        const latitude =
+          previous[0] +
           fraction * (next[0] - previous[0]);
 
         line.push([latitude, boundary]);
         segments.push(line);
-        line = [[latitude, -boundary], next];
 
+        line = [
+          [latitude, -boundary],
+          next
+        ];
       } else {
         line.push(next);
       }
@@ -394,6 +464,7 @@ permalink: /vhf-uhf-radio/
 
     const lat1 = latitude * RAD;
     const lon1 = longitude * RAD;
+
     const points = [];
 
     for (let bearing = 0; bearing <= 360; bearing += 4) {
@@ -401,13 +472,14 @@ permalink: /vhf-uhf-radio/
 
       const lat2 = Math.asin(
         Math.sin(lat1) * Math.cos(angularDistance) +
-        Math.cos(lat1) * Math.sin(angularDistance) *
-        Math.cos(b)
+        Math.cos(lat1) * Math.sin(angularDistance) * Math.cos(b)
       );
 
       const lon2 = lon1 + Math.atan2(
-        Math.sin(b) * Math.sin(angularDistance) *
+        Math.sin(b) *
+        Math.sin(angularDistance) *
         Math.cos(lat1),
+
         Math.cos(angularDistance) -
         Math.sin(lat1) * Math.sin(lat2)
       );
@@ -426,10 +498,14 @@ permalink: /vhf-uhf-radio/
     const lat2 = latitude * RAD;
     const deltaLon = (longitude - SEATTLE[1]) * RAD;
 
-    const cosine = Math.max(-1, Math.min(1,
-      Math.sin(lat1) * Math.sin(lat2) +
-      Math.cos(lat1) * Math.cos(lat2) * Math.cos(deltaLon)
-    ));
+    const cosine = Math.max(
+      -1,
+      Math.min(
+        1,
+        Math.sin(lat1) * Math.sin(lat2) +
+        Math.cos(lat1) * Math.cos(lat2) * Math.cos(deltaLon)
+      )
+    );
 
     const angle = Math.acos(cosine);
     const satelliteRadius = EARTH_RADIUS + altitude;
@@ -454,7 +530,8 @@ permalink: /vhf-uhf-radio/
   }
 
   function validPosition(point) {
-    return point &&
+    return (
+      point &&
       Number.isFinite(point.timestamp) &&
       Number.isFinite(point.latitude) &&
       Number.isFinite(point.longitude) &&
@@ -462,7 +539,8 @@ permalink: /vhf-uhf-radio/
       Number.isFinite(point.velocity) &&
       point.altitude > 0 &&
       Math.abs(point.latitude) <= 90 &&
-      Math.abs(point.longitude) <= 180;
+      Math.abs(point.longitude) <= 180
+    );
   }
 
   function pointCoordinates(point) {
@@ -474,7 +552,7 @@ permalink: /vhf-uhf-radio/
 
   function displayPositions(points, timestamp) {
     const current = points.find(
-      p => p.timestamp === timestamp
+      point => point.timestamp === timestamp
     );
 
     if (!current) {
@@ -484,32 +562,37 @@ permalink: /vhf-uhf-radio/
     const position = pointCoordinates(current);
 
     currentPosition = position;
-
     issMarker.setLatLng(position);
 
     if (!map.hasLayer(issMarker)) {
       issMarker.addTo(map);
     }
 
-    pastPath.setLatLngs(splitDateline(
-      points
-        .filter(p => p.timestamp <= timestamp)
-        .map(pointCoordinates)
-    ));
-
-    futurePath.setLatLngs(splitDateline(
-      points
-        .filter(p => p.timestamp >= timestamp)
-        .map(pointCoordinates)
-    ));
-
-    footprint.setLatLngs(splitDateline(
-      horizonPoints(
-        current.latitude,
-        current.longitude,
-        current.altitude
+    pastPath.setLatLngs(
+      splitDateline(
+        points
+          .filter(point => point.timestamp <= timestamp)
+          .map(pointCoordinates)
       )
-    ));
+    );
+
+    futurePath.setLatLngs(
+      splitDateline(
+        points
+          .filter(point => point.timestamp >= timestamp)
+          .map(pointCoordinates)
+      )
+    );
+
+    footprint.setLatLngs(
+      splitDateline(
+        horizonPoints(
+          current.latitude,
+          current.longitude,
+          current.altitude
+        )
+      )
+    );
 
     const elevation = calculateElevation(
       current.latitude,
@@ -533,13 +616,11 @@ permalink: /vhf-uhf-radio/
 
     const range = get("woof-iss-range");
 
-    range.textContent = elevation > 0
-      ? "Above horizon"
-      : "Below horizon";
+    range.textContent =
+      elevation > 0 ? "Above horizon" : "Below horizon";
 
-    range.style.color = elevation > 0
-      ? "#22c55e"
-      : "#9ca3af";
+    range.style.color =
+      elevation > 0 ? "#22c55e" : "#9ca3af";
 
     lastUpdate = timestamp;
 
@@ -595,9 +676,11 @@ permalink: /vhf-uhf-radio/
 
       const data = await response.json();
 
-      if (!Array.isArray(data) ||
-          data.length !== timestamps.length ||
-          !data.every(validPosition)) {
+      if (
+        !Array.isArray(data) ||
+        data.length !== timestamps.length ||
+        !data.every(validPosition)
+      ) {
         throw new Error("Invalid ISS orbital data");
       }
 
@@ -610,7 +693,6 @@ permalink: /vhf-uhf-radio/
         ? "Update unavailable. Last known position: " +
           formatTime(lastUpdate)
         : "ISS orbital data temporarily unavailable. Retrying...";
-
     } finally {
       clearTimeout(timeout);
       busy = false;
@@ -664,447 +746,617 @@ permalink: /vhf-uhf-radio/
         inView = entries[0].isIntersecting;
         updateVisibility();
       },
-      { rootMargin: "100px" }
+      {
+        rootMargin: "100px"
+      }
     );
 
     observer.observe(tracker);
-
   } else {
     inView = true;
     updateVisibility();
   }
+
 })();
 </script>
 
 <section class="station-card" id="woof-iss-radio">
-  <h3>Amateur Radio on the International Space Station</h3>
+  <h3>ISS Amateur Radio Operations</h3>
 
   <p>
-    The International Space Station carries amateur radio equipment
-    through the ARISS (Amateur Radio on the International Space Station)
-    program. Its Kenwood dual-band radios support 2-meter and
-    70-centimeter operations, including FM voice, a cross-band
-    repeater, APRS packet communications, and occasional special events.
+    Amateur Radio on the International Space Station (ARISS)
+    provides opportunities for licensed amateur radio operators
+    to communicate through equipment aboard the ISS. Operators
+    can make contacts with other ground stations through its
+    FM repeater, exchange digital packet messages, and
+    occasionally communicate directly with astronauts.
   </p>
 
   <p>
-    Licensed amateur radio operators can communicate with other
-    ground stations through the ISS repeater when it is operational.
-    Astronauts occasionally make direct voice contacts with amateurs
-    during their personal time.
+    The ISS orbits approximately 250 miles above Earth at
+    roughly 17,500 miles per hour, completing an orbit about
+    every 90 minutes. Its altitude allows radio coverage across
+    a much larger geographic area than a typical terrestrial
+    repeater.
   </p>
 
-  <h4 class="iss-subtitle">ISS Amateur Radio Frequencies</h4>
+  <h4>ISS Amateur Radio Frequencies</h4>
 
-  <div style="overflow-x:auto;">
-    <table class="iss-frequency-table">
+  <div class="woof-radio-table-wrap">
+    <table class="woof-radio-table">
       <thead>
         <tr>
-          <th>Operation</th>
-          <th>Transmit (MHz)</th>
+          <th>Activity</th>
           <th>Receive (MHz)</th>
-          <th>Mode / Tone</th>
+          <th>Transmit (MHz)</th>
+          <th>TX Tone</th>
+          <th>Mode</th>
         </tr>
       </thead>
+
       <tbody>
         <tr>
-          <td><strong>Cross-band voice repeater</strong></td>
-          <td>145.990</td>
+          <td><strong>FM Cross-Band Repeater</strong></td>
           <td>437.800</td>
-          <td>FM / 67.0 Hz TX tone</td>
+          <td>145.990</td>
+          <td>67.0 Hz</td>
+          <td>FM Voice</td>
         </tr>
+
         <tr>
-          <td>Direct crew contact (North America)</td>
+          <td>Astronaut Voice Contact — North America</td>
+          <td>145.800</td>
           <td>144.490</td>
-          <td>145.800</td>
-          <td>FM</td>
+          <td>None</td>
+          <td>FM Voice</td>
         </tr>
+
         <tr>
-          <td>VHF APRS / packet</td>
+          <td>Astronaut / Educational Contact Monitoring</td>
+          <td>145.800</td>
+          <td>Receive Only</td>
+          <td>None</td>
+          <td>FM Voice</td>
+        </tr>
+
+        <tr>
+          <td>VHF APRS / Packet</td>
           <td>145.825</td>
           <td>145.825</td>
-          <td>1200 baud packet</td>
+          <td>None</td>
+          <td>1200-baud Packet</td>
         </tr>
+
         <tr>
-          <td>UHF APRS / packet</td>
+          <td>UHF APRS / Packet</td>
           <td>437.825</td>
           <td>437.825</td>
-          <td>Packet / APRS</td>
-        </tr>
-        <tr>
-          <td>Educational crew contacts</td>
-          <td>Receive only</td>
-          <td>145.800</td>
-          <td>FM</td>
+          <td>None</td>
+          <td>1200-baud Packet</td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <div class="iss-notice">
-    <strong>Important:</strong>
-    ISS radio modes and availability change. Spacewalks, docking,
-    undocking, educational contacts and other station activities
-    may temporarily interrupt amateur radio operations.
-    Check the latest ARISS station status and listen before transmitting.
-    The live map indicates orbital position, not radio availability.
-  </div>
-
-  <h4 class="iss-subtitle">Using the ISS FM Repeater</h4>
-
-  <p>
-    The ISS cross-band repeater works much like a terrestrial FM
-    repeater, except that it travels overhead at approximately
-    17,000 mph. It receives your transmission on 2 meters and
-    retransmits it on 70 centimeters, allowing communication
-    between amateur stations located within its radio footprint.
+  <p class="woof-radio-note">
+    Frequencies are listed from the perspective of a ground
+    station. Actual operating modes and radio availability
+    may change according to ARISS schedules, onboard testing,
+    spacecraft operations, and crew activities.
   </p>
 
-  <ol class="station-list">
+  <h4>Using the ISS FM Repeater</h4>
+
+  <p>
+    The ISS voice repeater receives transmissions on the
+    2-meter band and retransmits them on the 70-centimeter
+    band. Unlike a conventional terrestrial repeater, the
+    transmit and receive frequencies are on different
+    amateur radio bands.
+  </p>
+
+  <ul class="station-list">
+    <li><strong>Transmit:</strong> 145.990 MHz FM</li>
+    <li><strong>Receive:</strong> 437.800 MHz FM</li>
+    <li><strong>Transmit CTCSS tone:</strong> 67.0 Hz</li>
+    <li><strong>Typical equipment:</strong> Dual-band radio and antenna</li>
+    <li><strong>ISS callsign:</strong> NA1SS</li>
+  </ul>
+
+  <p>
+    A dual-band handheld radio operating at approximately
+    five watts, particularly when paired with a directional
+    satellite antenna, can be sufficient during favorable
+    overhead passes. A full-duplex radio or separate
+    receiver is preferred so you can monitor the downlink
+    while transmitting.
+  </p>
+
+  <ol>
     <li>
-      <strong>Program your radio:</strong>
-      Transmit on 145.990 MHz with a 67.0 Hz CTCSS tone
-      and receive on 437.800 MHz. Select FM mode.
-      Your radio must support separate transmit and receive
-      frequencies on different bands.
+      Use the ISS tracker or a satellite pass prediction
+      application to determine when the station will be
+      above your local horizon.
     </li>
     <li>
-      <strong>Watch the tracker:</strong>
-      Wait until the ISS approaches your location and rises above
-      your local horizon. Higher-elevation passes generally provide
-      better reception than low passes.
+      Program the transmit frequency, receive frequency,
+      and 67.0 Hz transmit tone.
     </li>
     <li>
-      <strong>Listen first:</strong>
-      Confirm that the repeater is operating and that you can hear
-      other stations or the repeater's downlink before transmitting.
+      Point your antenna toward the ISS and listen for
+      activity before transmitting.
     </li>
     <li>
-      <strong>Make a brief call:</strong>
-      Use your amateur radio callsign and Maidenhead grid locator.
-      Wait for another station to respond before calling again.
+      Adjust the receive frequency as needed to compensate
+      for Doppler shift.
     </li>
     <li>
-      <strong>Keep contacts short:</strong>
-      Exchange callsigns and grid locators, then leave room for
-      other operators during the limited pass.
+      Make short contacts using your callsign and grid
+      square, allowing other operators time to use the
+      repeater.
     </li>
   </ol>
 
-  <p>
-    Full-duplex operation is preferred because it allows you to
-    hear your own retransmitted signal while transmitting.
-    This helps confirm that you are successfully reaching the ISS
-    rather than unintentionally interfering with other users.
-  </p>
-
-  <h4 class="iss-subtitle">Doppler Shift and Radio Programming</h4>
+  <h4>Doppler Shift Compensation</h4>
 
   <p>
-    The ISS moves quickly enough that its received frequency changes
-    noticeably throughout a pass. The effect is especially significant
-    on the 70-centimeter downlink. As the station approaches,
-    the received frequency is higher than nominal. As it moves away,
-    the received frequency becomes lower.
+    The ISS moves fast enough that its radio signals appear
+    higher in frequency while approaching and lower in
+    frequency while moving away. This effect is particularly
+    noticeable on the 70-centimeter downlink.
   </p>
 
   <p>
-    A convenient starting point is to program five memories with the
-    same 2-meter transmit frequency and progressively lower
-    70-centimeter receive frequencies.
+    The following memory channels provide a practical
+    starting point for manually compensating for Doppler
+    shift during an FM repeater pass.
   </p>
 
-  <div style="overflow-x:auto;">
-    <table class="iss-frequency-table">
+  <div class="woof-radio-table-wrap">
+    <table class="woof-radio-table">
       <thead>
         <tr>
-          <th>Memory / Pass Stage</th>
-          <th>TX (MHz)</th>
-          <th>RX (MHz)</th>
+          <th>Pass Stage</th>
+          <th>Receive (MHz)</th>
+          <th>Transmit (MHz)</th>
           <th>TX Tone</th>
         </tr>
       </thead>
+
       <tbody>
         <tr>
-          <td>ISS 1 — Approaching</td>
-          <td>145.990</td>
+          <td>Approaching — Early Pass</td>
           <td>437.810</td>
+          <td>145.990</td>
           <td>67.0 Hz</td>
         </tr>
         <tr>
-          <td>ISS 2 — Approaching</td>
-          <td>145.990</td>
+          <td>Approaching</td>
           <td>437.805</td>
+          <td>145.990</td>
           <td>67.0 Hz</td>
         </tr>
         <tr>
-          <td>ISS 3 — Near closest approach</td>
-          <td>145.990</td>
+          <td>Closest Approach</td>
           <td>437.800</td>
+          <td>145.990</td>
           <td>67.0 Hz</td>
         </tr>
         <tr>
-          <td>ISS 4 — Departing</td>
-          <td>145.990</td>
+          <td>Departing</td>
           <td>437.795</td>
+          <td>145.990</td>
           <td>67.0 Hz</td>
         </tr>
         <tr>
-          <td>ISS 5 — Departing</td>
-          <td>145.990</td>
+          <td>Departing — Late Pass</td>
           <td>437.790</td>
+          <td>145.990</td>
           <td>67.0 Hz</td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <p>
-    These are approximate manual Doppler settings. Change memories
-    as necessary to maintain clear reception. More advanced satellite
-    radios and tracking software can automatically correct both
-    transmit and receive frequencies throughout the pass.
+  <p class="woof-radio-note">
+    These are approximate tuning steps. The 2-meter uplink
+    also experiences a smaller Doppler shift. More advanced
+    satellite radios and tracking software can compensate
+    automatically on both bands.
   </p>
 
-  <h4 class="iss-subtitle">Talking Directly to Astronauts</h4>
+  <h4>Communicating Directly With Astronauts</h4>
 
   <p>
-    Direct voice contact is different from using the cross-band
-    repeater. In North America, the traditional 2-meter crew-contact
-    frequencies are 144.490 MHz for ground-to-ISS transmissions
-    and 145.800 MHz for receiving the ISS.
-  </p>
-
-  <p>
-    Astronaut contacts are uncommon and depend on the crew's
-    schedule and selected radio mode. If a crew member is actively
-    inviting general contacts, licensed amateurs can respond using
-    the appropriate uplink. Crew members may also participate in
-    conversations through the cross-band repeater.
+    Astronauts who hold amateur radio licenses occasionally
+    make unscheduled contacts with amateur radio operators
+    on Earth. Scheduled educational contacts also take place
+    between the ISS and schools or other participating
+    organizations.
   </p>
 
   <p>
-    Scheduled educational contacts should be monitored without
-    transmitting. Common ISS amateur radio callsigns include NA1SS
-    and RS0ISS.
-  </p>
-
-  <h4 class="iss-subtitle">APRS and Digital Packet Radio</h4>
-
-  <p>
-    The ISS can also operate as a packet digipeater, allowing
-    compatible amateur radio stations to relay digital messages.
-    The traditional VHF packet channel is 145.825 MHz simplex.
-    UHF packet operation is also supported on 437.825 MHz.
+    The typical astronaut voice downlink is 145.800 MHz,
+    with a North American uplink of 144.490 MHz when that
+    operating mode is in use. These contacts are separate
+    from normal cross-band repeater operations.
   </p>
 
   <p>
-    As of the December 22, 2026 ARISS equipment status report,
-    the Zvezda module radio was configured for UHF APRS operation
-    on 437.825 MHz during equipment testing. Confirm the currently
-    active packet frequency and radio availability before operating.
+    Scheduled educational contacts should be monitored
+    without transmitting. Only attempt direct voice contact
+    when the crew has invited amateur radio operators to
+    participate.
   </p>
 
-  <h4 class="iss-subtitle">Recommended Equipment</h4>
+  <h4>APRS and Digital Packet Radio</h4>
+
+  <p>
+    When operating in packet mode, the ISS can act as an
+    amateur radio digipeater, allowing ground stations to
+    exchange short digital messages and position reports
+    over a large geographic area.
+  </p>
+
+  <p>
+    Operators can use an APRS-capable radio, packet modem,
+    or compatible software to monitor or transmit packet
+    data. The traditional VHF packet frequency is 145.825 MHz.
+    ARISS also supports UHF packet operation on 437.825 MHz.
+    Confirm the currently active mode before transmitting.
+  </p>
+
+  <div class="woof-radio-callout">
+    <strong>Operating status:</strong> The ISS repeater and
+    packet radios are not continuously available. Equipment
+    may be turned off during spacecraft operations,
+    spacewalks, maintenance, or testing. Check the current
+    ARISS operating status before attempting a contact.
+    The orbital tracker does not report radio availability.
+  </div>
+</section>
+
+<section class="station-card" id="local-repeaters">
+  <h3>Seattle-Area VHF/UHF Repeaters</h3>
+
+  <p>
+    Repeaters extend the coverage of handheld and mobile
+    radios by receiving a signal on one frequency and
+    retransmitting it on another, usually from an elevated
+    antenna location.
+  </p>
+
+  <p>
+    The following is a selection of analog FM-capable
+    repeaters serving Seattle, Shoreline, and surrounding
+    communities. Additional regional repeaters and digital
+    systems are available throughout Western Washington.
+  </p>
+
+  <div class="woof-radio-table-wrap">
+    <table class="woof-radio-table">
+      <thead>
+        <tr>
+          <th>Output (MHz)</th>
+          <th>Input (MHz)</th>
+          <th>Offset</th>
+          <th>TX Tone</th>
+          <th>Callsign</th>
+          <th>Location / Area</th>
+          <th>Mode</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>145.130</td>
+          <td>144.530</td>
+          <td>-0.600</td>
+          <td>103.5 Hz</td>
+          <td>W7AW</td>
+          <td>West Seattle</td>
+          <td>FM</td>
+        </tr>
+
+        <tr>
+          <td>146.900</td>
+          <td>146.300</td>
+          <td>-0.600</td>
+          <td>103.5 Hz</td>
+          <td>WW7MST</td>
+          <td>Seattle / Beacon Hill</td>
+          <td>FM</td>
+        </tr>
+
+        <tr>
+          <td>146.960</td>
+          <td>146.360</td>
+          <td>-0.600</td>
+          <td>103.5 Hz</td>
+          <td>WW7PSR</td>
+          <td>Puget Sound Repeater Group</td>
+          <td>FM</td>
+        </tr>
+
+        <tr>
+          <td>224.020</td>
+          <td>222.420</td>
+          <td>-1.600</td>
+          <td>103.5 Hz</td>
+          <td>W7AUX</td>
+          <td>Shoreline ACS</td>
+          <td>FM</td>
+        </tr>
+
+        <tr>
+          <td>440.300</td>
+          <td>445.300</td>
+          <td>+5.000</td>
+          <td>103.5 Hz</td>
+          <td>W7AUX</td>
+          <td>Shoreline ACS — Secondary</td>
+          <td>FM</td>
+        </tr>
+
+        <tr>
+          <td>441.800</td>
+          <td>446.800</td>
+          <td>+5.000</td>
+          <td>141.3 Hz</td>
+          <td>W7AW</td>
+          <td>West Seattle</td>
+          <td>FM</td>
+        </tr>
+
+        <tr>
+          <td>442.825</td>
+          <td>447.825</td>
+          <td>+5.000</td>
+          <td>103.5 Hz</td>
+          <td>W7AUX</td>
+          <td>Shoreline ACS — Primary</td>
+          <td>FM / P25</td>
+        </tr>
+
+        <tr>
+          <td>442.875</td>
+          <td>447.875</td>
+          <td>+5.000</td>
+          <td>141.3 Hz</td>
+          <td>W7ACS</td>
+          <td>Seattle ACS</td>
+          <td>FM</td>
+        </tr>
+
+        <tr>
+          <td>443.025</td>
+          <td>448.025</td>
+          <td>+5.000</td>
+          <td>123.0 Hz</td>
+          <td>W7ACS</td>
+          <td>Seattle ACS</td>
+          <td>NFM</td>
+        </tr>
+
+        <tr>
+          <td>443.200</td>
+          <td>448.200</td>
+          <td>+5.000</td>
+          <td>141.3 Hz</td>
+          <td>W7ACS</td>
+          <td>Seattle / Westcrest</td>
+          <td>FM</td>
+        </tr>
+
+        <tr>
+          <td>443.475</td>
+          <td>448.475</td>
+          <td>+5.000</td>
+          <td>141.3 Hz</td>
+          <td>W7ACS</td>
+          <td>Seattle / Magnolia</td>
+          <td>FM</td>
+        </tr>
+
+        <tr>
+          <td>443.550</td>
+          <td>448.550</td>
+          <td>+5.000</td>
+          <td>103.5 Hz</td>
+          <td>WW7MST</td>
+          <td>Seattle</td>
+          <td>FM</td>
+        </tr>
+
+        <tr>
+          <td>443.650</td>
+          <td>448.650</td>
+          <td>+5.000</td>
+          <td>141.3 Hz</td>
+          <td>W7ACS</td>
+          <td>Seattle / Roosevelt</td>
+          <td>FM</td>
+        </tr>
+
+        <tr>
+          <td>444.000</td>
+          <td>449.000</td>
+          <td>+5.000</td>
+          <td>103.5 Hz</td>
+          <td>K7SPG</td>
+          <td>Seattle Area</td>
+          <td>FM</td>
+        </tr>
+
+        <tr>
+          <td>444.225</td>
+          <td>449.225</td>
+          <td>+5.000</td>
+          <td>123.0 Hz</td>
+          <td>KC7LFW</td>
+          <td>West Seattle</td>
+          <td>FM</td>
+        </tr>
+
+        <tr>
+          <td>444.375</td>
+          <td>449.375</td>
+          <td>+5.000</td>
+          <td>88.5 Hz</td>
+          <td>AJ7JA</td>
+          <td>Seattle Area</td>
+          <td>FM</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="woof-radio-note">
+    Repeater information reviewed January 2027 using
+    Western Washington Amateur Relay Association (WWARA)
+    coordination records and local amateur radio organization
+    listings. Frequencies, tones, callsigns, operating modes,
+    and availability may change. This is not an exhaustive
+    repeater directory.
+  </p>
+
+  <h4>Programming a Repeater</h4>
 
   <ul class="station-list">
     <li>
-      <span class="station-label">Radio:</span>
-      A dual-band 2m/70cm FM transceiver capable of cross-band
-      split-frequency operation. Full duplex or two separate radios
-      is preferable.
+      <strong>Output frequency:</strong> The frequency
+      your radio receives.
     </li>
     <li>
-      <span class="station-label">Antenna:</span>
-      A handheld dual-band Yagi is a good starting point.
-      Outdoor omnidirectional antennas may also work on favorable passes.
+      <strong>Input frequency:</strong> The frequency
+      your radio transmits.
     </li>
     <li>
-      <span class="station-label">Transmit power:</span>
-      Start with low power. A 5-watt handheld and directional
-      antenna can be sufficient for many passes.
+      <strong>Offset:</strong> The difference between
+      the repeater output and input frequencies.
     </li>
     <li>
-      <span class="station-label">Location:</span>
-      An open area with minimal buildings, trees and other
-      obstructions between you and the ISS.
+      <strong>CTCSS / PL tone:</strong> A subaudible
+      tone transmitted to access the repeater.
     </li>
     <li>
-      <span class="station-label">Tracking:</span>
-      Use the map above to see the station's position, estimated
-      footprint and elevation relative to Seattle.
+      <strong>FM / NFM:</strong> The appropriate
+      operating mode and channel bandwidth.
     </li>
-  </ul>
-
-  <h4 class="iss-subtitle">Good Satellite Operating Practices</h4>
-
-  <ul class="station-list">
-    <li>Listen before transmitting.</li>
-    <li>Do not transmit if you cannot hear the repeater.</li>
-    <li>Use the minimum power necessary for reliable communication.</li>
-    <li>Do not transmit on the voice downlink frequencies.</li>
-    <li>Keep transmissions brief and allow other stations to make contacts.</li>
-    <li>Transmit only within your amateur radio license privileges.</li>
   </ul>
 
   <p>
-    Frequency and operating information is based on ARISS and
-    AMSAT guidance reviewed in January 2027.
+    Receive tone squelch is generally optional unless
+    specifically required by the system. Leaving receive
+    tone squelch disabled can help you hear repeater
+    identification and other activity.
   </p>
 </section>
 
-<div class="station-card">
-  <h3>Seattle / Puget Sound Voice Repeaters</h3>
-  <div style="overflow-x: auto;">
-    <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+<section class="station-card" id="simplex-frequencies">
+  <h3>Simplex Frequencies</h3>
+
+  <p>
+    Simplex communications take place directly between
+    radio stations on the same transmit and receive
+    frequency, without relying on a repeater or other
+    infrastructure.
+  </p>
+
+  <p>
+    Simplex is particularly useful for local communications,
+    outdoor activities, emergency preparedness, and
+    determining the direct radio coverage between stations.
+  </p>
+
+  <div class="woof-radio-table-wrap">
+    <table class="woof-radio-table">
       <thead>
         <tr>
-          <th style="text-align: left; padding: 10px; border-bottom: 1px solid #1f2933; color: #58a6ff;">Output</th>
-          <th style="text-align: left; padding: 10px; border-bottom: 1px solid #1f2933; color: #58a6ff;">Band</th>
-          <th style="text-align: left; padding: 10px; border-bottom: 1px solid #1f2933; color: #58a6ff;">Tone</th>
-          <th style="text-align: left; padding: 10px; border-bottom: 1px solid #1f2933; color: #58a6ff;">Call</th>
-          <th style="text-align: left; padding: 10px; border-bottom: 1px solid #1f2933; color: #58a6ff;">Location</th>
-          <th style="text-align: left; padding: 10px; border-bottom: 1px solid #1f2933; color: #58a6ff;">Notes</th>
+          <th>Frequency (MHz)</th>
+          <th>Band</th>
+          <th>Common Use</th>
         </tr>
       </thead>
+
       <tbody>
         <tr>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">146.960</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">2m</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">103.5</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">WW7PSR</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Seattle / Capitol Hill</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">One of the best-known Seattle-area voice repeaters.</td>
+          <td><strong>146.520</strong></td>
+          <td>2 Meter</td>
+          <td>National FM Simplex Calling</td>
         </tr>
+
         <tr>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">146.900</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">2m</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">103.5</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">WW7MST</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Seattle / Beacon Hill</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Common local voice machine with good city coverage.</td>
+          <td>146.540</td>
+          <td>2 Meter</td>
+          <td>Regional FM Simplex</td>
         </tr>
+
         <tr>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">145.130</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">2m</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">103.5</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">W7AW</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Seattle</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">West Seattle Amateur Radio Club repeater.</td>
+          <td>146.560</td>
+          <td>2 Meter</td>
+          <td>Regional FM Simplex</td>
         </tr>
+
         <tr>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">441.800</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">70cm</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">141.3</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">W7AW</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Seattle / Myrtle Reservoir Park</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Well-known local 70cm voice repeater.</td>
+          <td>146.580</td>
+          <td>2 Meter</td>
+          <td>Regional FM Simplex</td>
         </tr>
+
         <tr>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">442.875</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">70cm</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">141.3</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">W7ACS</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Seattle / Capitol Hill</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Common Seattle voice repeater; often a good one to have programmed.</td>
+          <td><strong>223.500</strong></td>
+          <td>1.25 Meter</td>
+          <td>National FM Simplex Calling</td>
         </tr>
+
         <tr>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">443.000</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">70cm</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">156.7</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">W7ACS</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Seattle</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Another useful local voice machine.</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">443.200</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">70cm</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">141.3</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">W7ACS</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Seattle / Westcrest Park</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Good local coverage repeater for the south/west side.</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">443.475</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">70cm</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">141.3</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">W7ACS</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Seattle</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Common local voice machine with linked capabilities listed in directories.</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">443.550</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">70cm</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">103.5</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">WW7MST</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Seattle / Beacon Hill</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Another strong Seattle-area voice option.</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">443.650</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">70cm</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">141.3</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">W7ACS</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Seattle / Roosevelt Hill</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Useful north Seattle voice machine.</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">444.000</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">70cm</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">103.5</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">K7SPG</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Seattle</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Widely programmed local machine.</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">444.225</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">70cm</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">123.0</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">KB7WCE</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Seattle</td>
-          <td style="padding: 10px; border-bottom: 1px solid #1f2933;">Another practical local voice option.</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px;">444.375</td>
-          <td style="padding: 10px;">70cm</td>
-          <td style="padding: 10px;">88.5</td>
-          <td style="padding: 10px;">AJ7JA</td>
-          <td style="padding: 10px;">Seattle / Capitol Hill</td>
-          <td style="padding: 10px;">Regularly listed among Seattle-area open voice repeaters.</td>
+          <td><strong>446.000</strong></td>
+          <td>70 Centimeter</td>
+          <td>National FM Simplex Calling</td>
         </tr>
       </tbody>
     </table>
   </div>
-</div>
 
-<div class="station-card">
-  <h3>Simplex Favorites</h3>
-  <ul class="station-list">
-    <li><span class="station-label">146.520:</span> 2m national calling frequency.</li>
-    <li><span class="station-label">146.550:</span> Common regional simplex usage.</li>
-    <li><span class="station-label">146.580:</span> Another useful local simplex channel.</li>
-    <li><span class="station-label">446.000:</span> 70cm national calling frequency.</li>
-    <li><span class="station-label">446.500:</span> Common local 70cm simplex frequency.</li>
-  </ul>
-</div>
+  <p>
+    For standard simplex operation, configure your radio
+    with no repeater offset and no transmit tone unless
+    a participating group has agreed to use one.
+  </p>
 
-<div class="station-card">
-  <h3>Programming Notes</h3>
-  <ul class="station-list">
-    <li><span class="station-label">Start simple:</span> Program the 2m calling frequency, a few core 2m repeaters, and a few 70cm repeaters first.</li>
-    <li><span class="station-label">Tone matters:</span> Most of these machines require the listed CTCSS tone to key up cleanly.</li>
-    <li><span class="station-label">Activity varies:</span> Some repeaters are busy daily, while others are more net- or event-driven.</li>
-    <li><span class="station-label">Best practice:</span> Listen first, learn local usage patterns, and then decide which machines deserve prime memory slots in your radio.</li>
-  </ul>
-</div>
+  <p>
+    Listen before transmitting and move extended
+    conversations away from national calling frequencies
+    when appropriate. Always follow the applicable
+    regional band plan and avoid transmitting on
+    coordinated repeater input frequencies.
+  </p>
+
+  <p class="woof-radio-note">
+    Frequency selections reflect the Western Washington
+    regional band plan. Other simplex frequencies are
+    available, but channel assignments and spacing may
+    differ in other regions.
+  </p>
+</section>
 
 <!-- WOOF_PHASE2_CONTENT -->
 
 <section class="station-card">
   <h3>Related Pages</h3>
+
   <ul class="station-list">
-    <li><a href="/station-information/">Station Information</a></li>
-    <li><a href="/sdr/">SDR and Live Listening</a></li>
-    <li><a href="/mesh-radio/">Mesh Radio</a></li>
+    <li>
+      <a href="/station-information/">Station Information</a>
+    </li>
+
+    <li>
+      <a href="/sdr/">SDR and Live Listening</a>
+    </li>
+
+    <li>
+      <a href="/mesh-radio/">Mesh Radio</a>
+    </li>
   </ul>
 </section>

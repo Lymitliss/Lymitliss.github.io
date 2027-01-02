@@ -760,6 +760,39 @@ permalink: /vhf-uhf-radio/
 })();
 </script>
 
+<section class="station-card" id="woof-iss-passes">
+  <h3>Upcoming ISS Passes — Seattle</h3>
+
+  <p>Estimated passes above five degrees elevation over the Seattle area during the next 48 hours.</p>
+
+  <div class="woof-radio-table-wrap">
+    <table class="woof-radio-table">
+      <thead>
+        <tr>
+          <th>Start (PT)</th>
+          <th>Direction</th>
+          <th>Peak elevation</th>
+          <th>End (PT)</th>
+        </tr>
+      </thead>
+      <tbody id="woof-iss-pass-rows">
+        <tr><td colspan="4">Loading orbital elements...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <button type="button" id="woof-iss-pass-refresh">
+    Refresh Pass Predictions
+  </button>
+
+  <p class="woof-radio-note" id="woof-iss-pass-status" role="status">
+    Predictions are estimates and do not indicate ISS radio activity or account for nearby buildings and terrain.
+  </p>
+</section>
+
+<script defer src="https://unpkg.com/satellite.js@5.0.0/dist/satellite.min.js"></script>
+<script defer src="{{ '/assets/woof-iss-passes.js?v=1' | relative_url }}"></script>
+
 <section class="station-card" id="woof-iss-radio">
   <h3>ISS Amateur Radio Operations</h3>
 
@@ -1339,6 +1372,72 @@ permalink: /vhf-uhf-radio/
     available, but channel assignments and spacing may
     differ in other regions.
   </p>
+</section>
+
+<section class="station-card" id="six-meter-radio">
+  <h3>6-Meter Radio</h3>
+
+  <p>The 6-meter amateur band spans 50–54 MHz in the United States. It supports local FM, repeaters, weak-signal SSB, CW and digital operation.</p>
+
+  <p>Occasional sporadic-E and other propagation mechanisms can produce unusually long-distance contacts, giving 6 meters its nickname, the Magic Band.</p>
+
+  <ul class="station-list">
+    <li><strong>50.125 MHz:</strong> SSB calling frequency.</li>
+    <li><strong>50.313 MHz:</strong> Common FT8 activity.</li>
+    <li><strong>52.525 MHz:</strong> National FM simplex reference.</li>
+    <li><strong>52.870 MHz:</strong> Puget Sound Repeater Group, WW7PSR.</li>
+    <li><strong>Repeater input:</strong> 51.170 MHz.</li>
+    <li><strong>Offset:</strong> -1.700 MHz.</li>
+    <li><strong>TX tone:</strong> 103.5 Hz.</li>
+  </ul>
+
+  <p>Follow the Western Washington regional band plan when selecting local frequencies.</p>
+</section>
+
+<section class="station-card" id="digital-voice">
+  <h3>Digital Voice and Networked Repeaters</h3>
+
+  <h4>C4FM System Fusion</h4>
+  <p>Yaesu System Fusion uses C4FM digital modulation. Compatible radios can support digital voice, callsign information and other features.</p>
+
+  <h4>WIRES-X</h4>
+  <p>WIRES-X connects compatible stations and repeaters through an Internet-connected network using nodes and rooms. System Fusion is the radio modulation system; WIRES-X is the associated network service.</p>
+
+  <h4>DMR</h4>
+  <p>Digital Mobile Radio uses two time slots on a compatible 12.5 kHz channel. Color codes, time slots and talkgroups must match the selected system. Amateur networks can connect talkgroups across different repeaters.</p>
+
+  <h4>D-STAR</h4>
+  <p>D-STAR provides digital amateur voice and data communications, including callsign routing and compatible networked reflectors.</p>
+
+  <h4>AllStar and EchoLink</h4>
+  <p>These systems connect amateur radio stations and repeaters through IP networks. A compatible local analog FM repeater may provide access without requiring a digital voice radio.</p>
+
+  <p>Digital voice systems are not automatically interoperable. Always match the repeater's supported mode and access settings.</p>
+</section>
+
+<section class="station-card" id="terrestrial-aprs">
+  <h3>Terrestrial APRS</h3>
+
+  <p>The Automatic Packet Reporting System supports position reports, telemetry, short messages and other amateur radio data.</p>
+
+  <ul class="station-list">
+    <li><strong>North American terrestrial APRS:</strong> 144.390 MHz.</li>
+    <li><strong>Typical RF mode:</strong> 1200-baud AFSK packet over FM.</li>
+    <li><strong>Digipeaters:</strong> Retransmit compatible packets.</li>
+    <li><strong>Internet gateways:</strong> Forward appropriate traffic between RF and APRS network services.</li>
+  </ul>
+
+  <p>Terrestrial APRS is separate from the ISS packet frequencies. Configure paths and reporting intervals responsibly to reduce unnecessary shared-channel traffic.</p>
+</section>
+
+<section class="station-card">
+  <h3>Other Amateur Radio Satellites</h3>
+
+  <p>The ISS is only one of many amateur radio spacecraft. Other satellites may support FM repeaters, linear SSB/CW transponders, packet data or telemetry beacons.</p>
+
+  <p>Satellite operating frequencies and health can change over time. Confirm current operating information and orbital elements before attempting a contact.</p>
+
+  <p>A directional antenna, accurate pass prediction and full-duplex monitoring are particularly useful for satellite operation.</p>
 </section>
 
 <!-- WOOF_PHASE2_CONTENT -->

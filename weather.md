@@ -343,7 +343,16 @@ permalink: /weather/
   </div>
 </div>
 
-<script src="{{ '/assets/weather-dashboard.js?v=6' | relative_url }}"></script>
+<script src="{{ '/assets/woof-radio-conditions.js?v=1' | relative_url }}"></script>
+<script src="{{ '/assets/weather-dashboard.js?v=7' | relative_url }}"></script>
+
+<section class="station-card">
+  <h3>Weather and Radio Data Interpretation</h3>
+  <p>Current observations and hourly forecasts are different data products. When a nearby observation cannot be retrieved, the dashboard uses a clearly labeled forecast fallback where possible.</p>
+  <p>The HF and Weather dashboards use the same space-weather assessment methodology. Predictions are approximate, and actual RF performance depends on the complete propagation path.</p>
+  <p>Weather timestamps are shown in Pacific time. Never use this dashboard alone to determine whether roof access, mast work or outdoor electrical work is safe.</p>
+  <p>If thunder is heard or thunderstorms threaten, postpone outdoor work and move to appropriate shelter.</p>
+</section>
 
 <!-- WOOF_PHASE2_CONTENT -->
 

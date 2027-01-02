@@ -807,7 +807,7 @@ The WOØF ADS-B receiving station is located in **Shoreline, Washington**, monit
 
 - **1090 MHz:** ADS-B and Mode S
 - **978 MHz:** Universal Access Transceiver (UAT)
-- **Software:** readsb and tar1090
+- **Software:** readsb, dump978 and tar1090
 - **Server:** Ubuntu Linux
 - **Public access:** Cloudflare Tunnel over HTTPS
 - **External feeds:** FlightAware and ADS-B Exchange
@@ -848,7 +848,7 @@ Aircraft visibility depends on altitude, antenna coverage, terrain, and radio pr
       "adsb-dot " + state;
 
     el("adsb-time-" + band).textContent = success
-      ? "Updated " + new Date().toLocaleTimeString()
+      ? "Updated " + new Date().toLocaleTimeString("en-US", { timeZone: "America/Los_Angeles", timeZoneName: "short" })
       : "Unable to update";
   }
 
@@ -1146,6 +1146,65 @@ Aircraft visibility depends on altitude, antenna coverage, terrain, and radio pr
   }
 })();
 </script>
+
+<section class="station-card">
+  <h3>Understanding Aircraft Transmissions</h3>
+
+  <ul class="station-list">
+    <li><strong>1090 MHz ADS-B Extended Squitter:</strong> Aircraft broadcast identification, position, altitude, velocity and other information using compatible equipment.</li>
+    <li><strong>978 MHz UAT:</strong> An alternative ADS-B technology used in the United States, particularly by aircraft operating below Class A airspace.</li>
+    <li><strong>Mode S:</strong> Aircraft transponder signaling that may provide identification and other data without an independently broadcast ADS-B position.</li>
+    <li><strong>MLAT:</strong> Multilateration estimates aircraft positions using coordinated reception timing from multiple receivers.</li>
+    <li><strong>ADS-R:</strong> Rebroadcast of ADS-B information between supported data links.</li>
+    <li><strong>TIS-B:</strong> Traffic information broadcast to equipped aircraft.</li>
+    <li><strong>FIS-B:</strong> Flight information and weather services carried on UAT.</li>
+  </ul>
+</section>
+
+<section class="station-card">
+  <h3>Receiving Equipment</h3>
+
+  <ul class="station-list">
+    <li><strong>1090 MHz:</strong> Dedicated RTL-SDR V4 receiver with an external antenna.</li>
+    <li><strong>978 MHz:</strong> Separate Nooelec SDR receiver and antenna.</li>
+    <li><strong>Host:</strong> Ubuntu Linux M6 server.</li>
+    <li><strong>Decoders:</strong> readsb and dump978.</li>
+    <li><strong>Visualization:</strong> tar1090 and receiver-performance graphs.</li>
+  </ul>
+
+  <p>Using dedicated receivers allows the two frequencies to be monitored simultaneously, without repeatedly switching a single tuner between them.</p>
+</section>
+
+<section class="station-card">
+  <h3>Interpreting Aircraft and Reception Data</h3>
+
+  <ul class="station-list">
+    <li><strong>Altitude:</strong> May represent reported barometric or geometric altitude, depending on the message and display.</li>
+    <li><strong>Squawk:</strong> A transponder code associated with aircraft operations.</li>
+    <li><strong>RSSI:</strong> Relative received signal strength at the receiving station.</li>
+    <li><strong>Message rate:</strong> Successfully received messages per unit of time.</li>
+    <li><strong>Coverage:</strong> Depends on antenna position, terrain, aircraft altitude, interference and receiver sensitivity.</li>
+  </ul>
+
+  <p>One aircraft may transmit multiple messages. Aircraft counts and message counts are therefore different measurements. Zero aircraft on a functioning receiver does not indicate equipment failure.</p>
+
+  <p>The performance graphs provide historical insight into receiver activity and station performance.</p>
+</section>
+
+<section class="station-card">
+  <h3>ACARS and Remote ID</h3>
+
+  <p>ACARS is an aviation communications system. The worldwide ACARS panel on this page is a separately attributed public third-party feed, not a record of ACARS messages received by the local WOØF SDR station.</p>
+
+  <p>Drone Remote ID is a separate technology using identification broadcasts over compatible Wi-Fi and Bluetooth transports. Drone detections do not come from the conventional 1090 MHz or 978 MHz aircraft receivers.</p>
+
+  <div class="woof-related-links">
+    <a href="/drone-tracking/">Drone Remote ID Information</a>
+    <a href="https://drone.wo0f.com/">Live Drone Tracker</a>
+  </div>
+
+  <p>These displays are provided for educational radio monitoring and are not certified aviation navigation or safety systems.</p>
+</section>
 
 <!-- WOOF_PHASE2_CONTENT -->
 

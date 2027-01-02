@@ -43,6 +43,10 @@
   }
 
   function safeNumber(value, fallback = null) {
+    if (value == null || String(value).trim() === "") {
+      return fallback;
+    }
+
     const num = Number(value);
     return Number.isFinite(num) ? num : fallback;
   }
@@ -200,7 +204,9 @@
   }
 
   function renderHourly(periods) {
-    const hourlyPeriods = (periods || []).slice(0, 6);
+    const hourlyPeriods = (periods || [])
+      .filter(period => Date.parse(period.endTime) > Date.now())
+      .slice(0, 12);
 
     if (!hourlyPeriods.length) {
       setHtml("hourly-list", "<li>Hourly forecast unavailable right now.</li>");
@@ -218,7 +224,7 @@
               minute: "2-digit"
             }) : "Hour"}</strong><br>
             ${period.temperature}°${period.temperatureUnit} • ${period.shortForecast}<br>
-            <span class="weather-small-note">Precip: ${period.probabilityOfPrecipitation?.value ?? 0}% • Wind: ${period.windSpeed || "N/A"}</span>
+            <span class="weather-small-note">Precip: ${period.probabilityOfPrecipitation?.value == null ? "Unavailable" : period.probabilityOfPrecipitation.value + "%"} • Wind: ${period.windSpeed || "N/A"}</span>
           </li>
         `)
         .join("")
@@ -269,7 +275,8 @@
 
     if (requestId !== activeRequestId) return null;
 
-    const hourlyPeriods = hourlyData?.properties?.periods || [];
+    const hourlyPeriods = (hourlyData?.properties?.periods || [])
+      .filter(period => Date.parse(period.endTime) > Date.now());
     renderHourly(hourlyPeriods);
 
     const alerts = alertsData?.features || [];
@@ -300,12 +307,23 @@
         const obsCondition = obs?.textDescription;
         const obsTimestamp = obs?.timestamp;
 
+        const observationAge =
+          Date.now() - Date.parse(obsTimestamp);
+
+        if (
+          !Number.isFinite(observationAge) ||
+          observationAge > 7200000 ||
+          observationAge < -300000
+        ) {
+          throw new Error("Observation missing or stale.");
+        }
+
         if (obsTempF != null) tempF = obsTempF;
         if (obsHumidity != null) humidity = obsHumidity;
         if (obsWindMph != null) windMph = obsWindMph;
         if (obsWindDir != null) windDir = obsWindDir;
         if (obsCondition) condition = obsCondition;
-        if (obsTimestamp) updatedLabel = `Nearest NOAA observation • ${isoToLocal(obsTimestamp)}`;
+        if (obsTimestamp) updatedLabel = `Nearest NOAA observation (forecast fallback for missing fields) • ${isoToLocal(obsTimestamp)} PT`;
       } catch (obsError) {
         console.warn("Latest observation fetch failed, using forecast fallback:", obsError);
       }
@@ -353,23 +371,22 @@
     const latestFlux = getLatest(fluxRows, "flux");
     const noaaNow = getNoaaNow(scalesRaw);
 
-    const kp = safeNumber(latestKp?.Kp, 3);
-    const flux = safeNumber(latestFlux?.flux, 100);
-    const rScale = safeNumber(noaaNow?.R?.Scale, 0);
+    const kp = safeNumber(latestKp?.Kp, null);
+    const flux = safeNumber(latestFlux?.flux, null);
+    const rScale = safeNumber(noaaNow?.R?.Scale, null);
 
-    let hfOutlook = "Mixed";
-    let tone = "fair";
-
-    if (flux >= 130 && kp <= 3 && rScale <= 1) {
-      hfOutlook = "Strong";
-      tone = "good";
-    } else if (kp >= 5 || rScale >= 2) {
-      hfOutlook = "Disturbed";
-      tone = "poor";
-    } else if (flux < 100) {
-      hfOutlook = "Limited upper-band support";
-      tone = "fair";
+    if (!window.WoofRadioConditions.validInputs(flux, kp, rScale)) {
+      throw new Error("Missing or invalid NOAA solar measurements.");
     }
+
+    const assessment = window.WoofRadioConditions.outlook(
+      flux,
+      kp,
+      rScale
+    );
+
+    const hfOutlook = assessment.label;
+    const tone = assessment.tone;
 
     setText("solar-kp", kp == null ? "Unavailable" : kp.toFixed(1));
     setText("solar-flux", flux == null ? "Unavailable" : Math.round(flux).toString());
@@ -386,8 +403,8 @@
     const alerts = weather?.alerts || [];
     const windy = (weather?.windMph || 0) >= 15;
     const wet = /rain|showers|storm|snow|thunder/i.test(weather?.condition || "");
-    const strongSolar = solar && solar.flux >= 130 && solar.kp <= 3 && solar.rScale <= 1;
-    const roughSolar = solar && (solar.kp >= 5 || solar.rScale >= 2);
+    const strongSolar = solar && solar.hfOutlook === "Strong";
+    const roughSolar = solar && solar.hfOutlook === "Disturbed";
 
     let radioNote = "Conditions are mixed.";
     if (strongSolar) {
@@ -400,7 +417,7 @@
       radioNote = `Weather data is available for ${location.name}, but solar data could not be loaded. Check your HF propagation page for a second opinion.`;
     }
 
-    let outdoorNote = "Outdoor station work looks generally reasonable right now.";
+    let outdoorNote = "Assess local weather and site conditions independently before outdoor station work.";
     if (alerts.length) {
       outdoorNote = `There are active NOAA alerts for ${location.name}. Treat antenna work, portable setup, and rooftop tasks as conditional until the alert picture is clear.`;
     } else if (wet && windy) {
@@ -410,7 +427,7 @@
     } else if (windy) {
       outdoorNote = `Wind around ${location.name} is high enough that elevated or ladder-based antenna work deserves extra caution.`;
     } else {
-      outdoorNote = `Outdoor station work around ${location.name} looks generally reasonable right now.`;
+      outdoorNote = `Review current weather, lightning risk and site conditions around ${location.name} before outdoor station work.`;
     }
 
     let focusWeather = `Weather focus: Use current conditions, alerts, and the lightning map for ${location.name} before doing outdoor antenna or portable-radio work.`;
@@ -423,6 +440,11 @@
     }
 
     setText("radio-note", radioNote);
+    if (!weather) {
+      outdoorNote =
+        "Current weather could not be verified. Do not rely on this dashboard for outdoor-work safety decisions.";
+    }
+
     setText("outdoor-note", outdoorNote);
     setText("focus-weather", focusWeather);
     setText("focus-hf", focusHf);
@@ -506,7 +528,9 @@
     }
 
     refreshTimer = setInterval(() => {
-      initDashboard(false);
+      if (!document.hidden) {
+        initDashboard(false);
+      }
     }, CONFIG.refreshMs);
   }
 

@@ -1,32 +1,39 @@
 ---
 layout: home-original
 title: WOØF Amateur, GMRS and Mesh Radio
-description: WOØF Amateur, GMRS, SDR, and MeshCore radio station site for the greater Puget Sound area.
+description: WOØF amateur radio, GMRS, MeshCore, AREDN, HamWAN, SDR and aircraft receiving station in the Puget Sound region.
 ---
 
 ## Station Overview
 
-Welcome to the WOØF radio site.
+Welcome to the WOØF radio station in Shoreline, Washington.
 
-This station focuses on:
+This station combines traditional amateur radio operations with modern digital radio, IP networking, software-defined receivers and regional RF monitoring.
 
-- 📡 Amateur Radio Operations
-- 🌐 Mesh Networking (Meshcore / Meshtastic / AREDN / etc.)
-- 📶 GMRS communication
-- 🔧 General Radio Experimentation and Builds
+- 📡 [Amateur Radio Operations](/vhf-uhf-radio/)
+- 🌎 [HF Radio and Propagation](/hf-radio/)
+- 🌐 [MeshCore, Meshtastic, AREDN and HamWAN](/mesh-radio/)
+- 📶 [GMRS Communications](/gmrs-radio/)
+- 🎧 [Software-Defined Radio](/sdr/)
+- ✈️ [ADS-B Aircraft Tracking](/adsb/)
+- 🚁 [Drone Remote ID Monitoring](/drone-tracking/)
+- 🔧 [Radio Experimentation and Projects](/projects/)
 
 ---
 
 ## Current Projects
 
-- Forever expanding LoRa meshes.
-- New Meshcore Repeater Antenna
-- Rebuilding Hamclock Pi
-- Antenna Testing and Tuning
-- Currently Learning CW
+- Expanding MeshCore infrastructure and community observer coverage.
+- Improving Mesh Intelligence and geographic network analysis.
+- Experimenting with AREDN and HamWAN networking.
+- Antenna testing, tuning and RF coverage improvements.
+- ADS-B and Remote ID reception and analysis.
+- Continuing amateur radio operating experience and CW practice.
 
 ---
 
 ## Status
 
 Station active and expanding.
+
+Visit the [Station Information](/station-information/) page for equipment and infrastructure details, or the [Projects](/projects/) page for current development and completed systems.

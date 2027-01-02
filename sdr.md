@@ -48,6 +48,54 @@ permalink: /sdr/
   </p>
 </div>
 
+<section class="station-card">
+  <h3>WOØF Receiving Equipment</h3>
+
+  <ul class="station-list">
+    <li><strong>Receiver:</strong> SDRplay RSP1B.</li>
+    <li><strong>Hardware tuning range:</strong> Approximately 1 kHz–2 GHz.</li>
+    <li><strong>Maximum visible bandwidth supported by hardware:</strong> Up to 10 MHz.</li>
+    <li><strong>ADC:</strong> 14-bit architecture with operating resolution dependent on configuration.</li>
+    <li><strong>Antenna:</strong> Diamond D3000N Super Discone.</li>
+    <li><strong>Software:</strong> OpenWebRX on the WOØF M6 Linux server.</li>
+  </ul>
+
+  <p>The public receiver provides selected profiles. The hardware's full tuning range and maximum bandwidth are not necessarily available in every profile.</p>
+</section>
+
+<section class="station-card">
+  <h3>Using OpenWebRX</h3>
+
+  <ol>
+    <li>Open the live receiver.</li>
+    <li>Choose a receiver profile for the desired frequency range.</li>
+    <li>Select a bookmarked frequency or tune manually.</li>
+    <li>Choose a demodulation mode appropriate to the signal.</li>
+    <li>Adjust the receive filter and squelch as necessary.</li>
+  </ol>
+
+  <p>The spectrum display shows signal strength across the selected bandwidth. The waterfall displays how signals change over time, with stronger signals generally appearing brighter.</p>
+
+  <p>Receiver profiles may share a physical tuner. Available profile changes and controls depend on receiver configuration and other connected users.</p>
+</section>
+
+<section class="station-card">
+  <h3>Receiving Modes</h3>
+
+  <ul class="station-list">
+    <li><strong>AM:</strong> Aviation and conventional AM broadcasts.</li>
+    <li><strong>USB:</strong> Upper sideband amateur voice and digital modes.</li>
+    <li><strong>LSB:</strong> Common lower-HF amateur voice operation.</li>
+    <li><strong>FM / NFM:</strong> VHF/UHF voice, repeaters and utility signals, using suitable receive bandwidth.</li>
+    <li><strong>CW:</strong> Morse code signals.</li>
+    <li><strong>Digital decoders:</strong> Supported modes are available according to receiver configuration.</li>
+  </ul>
+
+  <p>LoRa transmissions appear as characteristic short chirps or bursts and are not generally decoded as ordinary voice audio.</p>
+
+  <p>The WOØF public SDR is a receive-only service. It cannot transmit radio signals.</p>
+</section>
+
 <!-- WOOF_PHASE2_CONTENT -->
 
 <section class="station-card">

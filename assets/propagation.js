@@ -19,6 +19,10 @@
   }
 
   function safeNumber(value, fallback = 0) {
+    if (value == null || String(value).trim() === "") {
+      return fallback;
+    }
+
     const num = Number(value);
     return Number.isFinite(num) ? num : fallback;
   }
@@ -63,31 +67,37 @@
     return scales[String(keys[0])];
   }
 
+  function localSolarElevation() {
+    return window.WoofRadioConditions.solarElevation(
+      new Date(),
+      47.6062,
+      -122.3321
+    );
+  }
+
   function isDaytime() {
-    const hour = new Date().getHours();
-    return hour >= 6 && hour < 18;
+    return localSolarElevation() >= -0.833;
   }
 
   function getGraylineState() {
-    const hour = new Date().getHours();
-    if ((hour >= 5 && hour < 8) || (hour >= 17 && hour < 20)) {
+    const elevation = localSolarElevation();
+
+    if (Math.abs(elevation + 0.833) <= 6) {
       return "grayline";
     }
-    if (hour >= 6 && hour < 18) {
-      return "day";
-    }
-    return "night";
+
+    return elevation >= -0.833 ? "day" : "night";
   }
 
   function buildGraylineHint() {
     const state = getGraylineState();
 
     if (state === "grayline") {
-      return "Grayline hint: Sunrise/sunset window. 20m, 30m, and 40m can be especially worth checking right now.";
+      return "Grayline hint: Estimated Seattle sunrise/sunset window. 20m, 30m, and 40m can be especially worth checking right now.";
     }
 
     if (state === "day") {
-      return "Grayline hint: Full daylight right now. Upper bands usually benefit most outside the sunrise/sunset transition window.";
+      return "Grayline hint: The Sun is above the estimated Seattle horizon. Upper bands usually benefit most outside the sunrise/sunset transition window.";
     }
 
     return "Grayline hint: Night conditions right now. Lower bands and 30m/40m often become more dependable after dark.";
@@ -104,26 +114,8 @@
   }
 
   function buildOutlook(flux, kp, rScale) {
-    let score = 50;
-
-    if (flux >= 150) score += 22;
-    else if (flux >= 130) score += 16;
-    else if (flux >= 110) score += 10;
-    else if (flux >= 95) score += 5;
-    else score -= 5;
-
-    if (kp <= 2) score += 12;
-    else if (kp <= 3) score += 6;
-    else if (kp <= 4) score += 0;
-    else if (kp <= 5) score -= 10;
-    else score -= 18;
-
-    score -= rScale * 8;
-
-    if (score >= 72) return "Strong overall";
-    if (score >= 56) return "Usable to good";
-    if (score >= 42) return "Mixed conditions";
-    return "Rough / unsettled";
+    return window.WoofRadioConditions
+      .outlook(flux, kp, rScale).label;
   }
 
   function scoreBand(band, flux, kp, rScale, daytime) {
@@ -341,6 +333,7 @@
   }
 
   async function initPropagation() {
+    if (document.hidden) return;
     try {
       const [kpRaw, fluxRaw, scalesRaw] = await Promise.all([
         fetchJson(KP_URL),
@@ -359,9 +352,13 @@
         throw new Error("NOAA data structure was not usable.");
       }
 
-      const kp = safeNumber(latestKpRow.Kp, 3);
-      const flux = safeNumber(latestFluxRow.flux, 100);
-      const rScale = safeNumber(noaaNow?.R?.Scale, 0);
+      const kp = safeNumber(latestKpRow.Kp, null);
+      const flux = safeNumber(latestFluxRow.flux, null);
+      const rScale = safeNumber(noaaNow?.R?.Scale, null);
+
+      if (!window.WoofRadioConditions.validInputs(flux, kp, rScale)) {
+        throw new Error("Missing or invalid NOAA solar measurements.");
+      }
       const rText = noaaNow?.R?.Text ? String(noaaNow.R.Text) : "none";
       const daytime = isDaytime();
 
@@ -408,6 +405,10 @@
   } else {
     initPropagation();
   }
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) initPropagation();
+  });
 
   setInterval(initPropagation, 300000);
 })();

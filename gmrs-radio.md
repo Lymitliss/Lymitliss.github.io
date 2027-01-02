@@ -21,134 +21,260 @@ permalink: /gmrs-radio/
 
 <section class="station-card">
   <h3>GMRS vs FRS vs Amateur Radio</h3>
+
+  <p>GMRS and the Family Radio Service (FRS) share all 22 standard simplex channel frequencies in the United States. A licensed GMRS operator can communicate directly with someone using an FRS radio without either person needing to change radio services.</p>
+
+  <h4>Understanding the Shared Frequencies</h4>
+
   <ul class="station-list">
-    <li><strong>FRS:</strong> License-by-rule, limited-power personal communications using certified FRS equipment.</li>
-    <li><strong>GMRS:</strong> Individual licensing, repeater access and higher permitted power on applicable channels.</li>
-    <li><strong>Amateur radio:</strong> Examination-based licensing with a broader range of frequencies, modes and technical experimentation.</li>
+    <li><strong>Channels 1-7:</strong> Shared 462 MHz simplex frequencies. GMRS permits up to 5 watts ERP, while FRS permits up to 2 watts ERP.</li>
+    <li><strong>Channels 8-14:</strong> Shared 467 MHz simplex frequencies. Both services are limited to 0.5 watt ERP. GMRS operation on these channels is restricted to handheld portable units.</li>
+    <li><strong>Channels 15-22:</strong> Shared 462 MHz main frequencies. FRS permits up to 2 watts ERP. GMRS permits substantially greater power for applicable station types. These frequencies also serve as GMRS repeater outputs.</li>
   </ul>
-  <p>FRS and GMRS share several simplex frequencies. FRS radios do not provide GMRS repeater access.</p>
+
+  <h4>FRS and GMRS Equipment Differences</h4>
+
+<div style="overflow-x:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+<thead><tr>
+<th style="padding:10px;text-align:left;border-bottom:1px solid #30363d;color:#58a6ff;">Feature</th>
+<th style="padding:10px;text-align:left;border-bottom:1px solid #30363d;color:#58a6ff;">FRS</th>
+<th style="padding:10px;text-align:left;border-bottom:1px solid #30363d;color:#58a6ff;">GMRS</th>
+</tr></thead><tbody>
+<tr>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Licensing</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">License-by-rule; no individual application</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Individual FCC license; no examination</td>
+</tr>
+<tr>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Simplex channels</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">22</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Same 22 shared frequencies</td>
+</tr>
+<tr>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Repeater access</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">No</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Eight additional repeater input frequencies</td>
+</tr>
+<tr>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Antennas</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Non-removable integral antenna</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">External antennas permitted on suitable stations, subject to applicable rules</td>
+</tr>
+<tr>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Typical equipment</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Portable handheld radios</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Handheld, mobile, base and repeater equipment</td>
+</tr>
+<tr>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Voice compatibility</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Narrowband analog FM</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Compatible analog FM simplex operation</td>
+</tr>
+</tbody></table></div>
+
+  <h4>Communicating Between FRS and GMRS Radios</h4>
+
+  <p>To communicate directly, both radios should use the same simplex channel. Select compatible narrowband FM settings on the GMRS radio when available, and disable receive tone squelch or configure compatible CTCSS or DCS tones on both radios.</p>
+
+  <p>For example, an FRS radio on channel 18 and a GMRS radio on simplex channel 18 both transmit and receive on 462.6250 MHz. No repeater is required.</p>
+
+  <p>Manufacturers may assign different numbers to their privacy codes. Match the actual CTCSS frequency or DCS code rather than assuming identical numbered codes are compatible. These tones do not encrypt communications.</p>
+
+  <h4>Why FRS Cannot Access GMRS Repeaters</h4>
+
+  <p>GMRS repeaters receive on eight additional 467 MHz main frequencies and retransmit on the corresponding 462 MHz main frequencies, using a positive 5 MHz offset.</p>
+
+  <p>An FRS radio can potentially hear a nearby GMRS repeater on channels 15-22, but it cannot transmit on that repeater's input frequency. Its simplex transmission therefore does not access the repeater.</p>
+
+  <p>The 467 MHz frequencies used by FRS channels 8-14 are separate interstitial frequencies, not GMRS repeater inputs.</p>
+
+  <h4>Which Service Should You Choose?</h4>
+
+  <ul class="station-list">
+    <li><strong>FRS:</strong> Convenient for families, casual outdoor activities and short-distance communication without an individual license.</li>
+    <li><strong>GMRS:</strong> Better suited to vehicle installations, outdoor antennas, licensed family communication and repeater-based regional coverage.</li>
+    <li><strong>Amateur radio:</strong> Offers a wider range of frequencies, technical experimentation, digital modes and operating privileges through examination-based licensing.</li>
+  </ul>
+
+  <p>Each service has its own equipment and operating requirements. An amateur radio license does not authorize GMRS operation, and a GMRS license does not grant amateur radio privileges.</p>
 </section><section class="station-card">
-<h3>GMRS Channel Guide</h3>
+  <h3>GMRS Channel Guide</h3>
+
+  <p>All 22 frequencies below are available to both FRS and GMRS operators under their respective FCC rules.</p>
+
 <div style="overflow-x:auto;">
 <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
 <thead><tr>
 <th style="padding:10px;text-align:left;border-bottom:1px solid #30363d;color:#58a6ff;">Channel</th>
 <th style="padding:10px;text-align:left;border-bottom:1px solid #30363d;color:#58a6ff;">Frequency (MHz)</th>
-<th style="padding:10px;text-align:left;border-bottom:1px solid #30363d;color:#58a6ff;">GMRS use</th>
+<th style="padding:10px;text-align:left;border-bottom:1px solid #30363d;color:#58a6ff;">FRS Max</th>
+<th style="padding:10px;text-align:left;border-bottom:1px solid #30363d;color:#58a6ff;">GMRS Max</th>
+<th style="padding:10px;text-align:left;border-bottom:1px solid #30363d;color:#58a6ff;">Use</th>
 </tr></thead><tbody>
 <tr>
 <td style="padding:10px;border-bottom:1px solid #30363d;">1</td>
 <td style="padding:10px;border-bottom:1px solid #30363d;">462.5625</td>
-<td style="padding:10px;border-bottom:1px solid #30363d;">Simplex, 5 W ERP maximum</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">2 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">5 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Shared simplex</td>
 </tr>
 <tr>
 <td style="padding:10px;border-bottom:1px solid #30363d;">2</td>
 <td style="padding:10px;border-bottom:1px solid #30363d;">462.5875</td>
-<td style="padding:10px;border-bottom:1px solid #30363d;">Simplex, 5 W ERP maximum</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">2 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">5 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Shared simplex</td>
 </tr>
 <tr>
 <td style="padding:10px;border-bottom:1px solid #30363d;">3</td>
 <td style="padding:10px;border-bottom:1px solid #30363d;">462.6125</td>
-<td style="padding:10px;border-bottom:1px solid #30363d;">Simplex, 5 W ERP maximum</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">2 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">5 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Shared simplex</td>
 </tr>
 <tr>
 <td style="padding:10px;border-bottom:1px solid #30363d;">4</td>
 <td style="padding:10px;border-bottom:1px solid #30363d;">462.6375</td>
-<td style="padding:10px;border-bottom:1px solid #30363d;">Simplex, 5 W ERP maximum</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">2 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">5 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Shared simplex</td>
 </tr>
 <tr>
 <td style="padding:10px;border-bottom:1px solid #30363d;">5</td>
 <td style="padding:10px;border-bottom:1px solid #30363d;">462.6625</td>
-<td style="padding:10px;border-bottom:1px solid #30363d;">Simplex, 5 W ERP maximum</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">2 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">5 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Shared simplex</td>
 </tr>
 <tr>
 <td style="padding:10px;border-bottom:1px solid #30363d;">6</td>
 <td style="padding:10px;border-bottom:1px solid #30363d;">462.6875</td>
-<td style="padding:10px;border-bottom:1px solid #30363d;">Simplex, 5 W ERP maximum</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">2 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">5 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Shared simplex</td>
 </tr>
 <tr>
 <td style="padding:10px;border-bottom:1px solid #30363d;">7</td>
 <td style="padding:10px;border-bottom:1px solid #30363d;">462.7125</td>
-<td style="padding:10px;border-bottom:1px solid #30363d;">Simplex, 5 W ERP maximum</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">2 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">5 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Shared simplex</td>
 </tr>
 <tr>
 <td style="padding:10px;border-bottom:1px solid #30363d;">8</td>
 <td style="padding:10px;border-bottom:1px solid #30363d;">467.5625</td>
-<td style="padding:10px;border-bottom:1px solid #30363d;">Handheld only, 0.5 W ERP maximum</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">0.5 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">0.5 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">GMRS handheld only</td>
 </tr>
 <tr>
 <td style="padding:10px;border-bottom:1px solid #30363d;">9</td>
 <td style="padding:10px;border-bottom:1px solid #30363d;">467.5875</td>
-<td style="padding:10px;border-bottom:1px solid #30363d;">Handheld only, 0.5 W ERP maximum</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">0.5 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">0.5 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">GMRS handheld only</td>
 </tr>
 <tr>
 <td style="padding:10px;border-bottom:1px solid #30363d;">10</td>
 <td style="padding:10px;border-bottom:1px solid #30363d;">467.6125</td>
-<td style="padding:10px;border-bottom:1px solid #30363d;">Handheld only, 0.5 W ERP maximum</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">0.5 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">0.5 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">GMRS handheld only</td>
 </tr>
 <tr>
 <td style="padding:10px;border-bottom:1px solid #30363d;">11</td>
 <td style="padding:10px;border-bottom:1px solid #30363d;">467.6375</td>
-<td style="padding:10px;border-bottom:1px solid #30363d;">Handheld only, 0.5 W ERP maximum</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">0.5 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">0.5 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">GMRS handheld only</td>
 </tr>
 <tr>
 <td style="padding:10px;border-bottom:1px solid #30363d;">12</td>
 <td style="padding:10px;border-bottom:1px solid #30363d;">467.6625</td>
-<td style="padding:10px;border-bottom:1px solid #30363d;">Handheld only, 0.5 W ERP maximum</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">0.5 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">0.5 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">GMRS handheld only</td>
 </tr>
 <tr>
 <td style="padding:10px;border-bottom:1px solid #30363d;">13</td>
 <td style="padding:10px;border-bottom:1px solid #30363d;">467.6875</td>
-<td style="padding:10px;border-bottom:1px solid #30363d;">Handheld only, 0.5 W ERP maximum</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">0.5 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">0.5 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">GMRS handheld only</td>
 </tr>
 <tr>
 <td style="padding:10px;border-bottom:1px solid #30363d;">14</td>
 <td style="padding:10px;border-bottom:1px solid #30363d;">467.7125</td>
-<td style="padding:10px;border-bottom:1px solid #30363d;">Handheld only, 0.5 W ERP maximum</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">0.5 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">0.5 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">GMRS handheld only</td>
 </tr>
 <tr>
 <td style="padding:10px;border-bottom:1px solid #30363d;">15</td>
 <td style="padding:10px;border-bottom:1px solid #30363d;">462.5500</td>
-<td style="padding:10px;border-bottom:1px solid #30363d;">Main channel</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">2 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Up to 50 W TX output*</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Simplex / repeater output</td>
 </tr>
 <tr>
 <td style="padding:10px;border-bottom:1px solid #30363d;">16</td>
 <td style="padding:10px;border-bottom:1px solid #30363d;">462.5750</td>
-<td style="padding:10px;border-bottom:1px solid #30363d;">Main channel</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">2 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Up to 50 W TX output*</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Simplex / repeater output</td>
 </tr>
 <tr>
 <td style="padding:10px;border-bottom:1px solid #30363d;">17</td>
 <td style="padding:10px;border-bottom:1px solid #30363d;">462.6000</td>
-<td style="padding:10px;border-bottom:1px solid #30363d;">Main channel</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">2 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Up to 50 W TX output*</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Simplex / repeater output</td>
 </tr>
 <tr>
 <td style="padding:10px;border-bottom:1px solid #30363d;">18</td>
 <td style="padding:10px;border-bottom:1px solid #30363d;">462.6250</td>
-<td style="padding:10px;border-bottom:1px solid #30363d;">Main channel</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">2 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Up to 50 W TX output*</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Simplex / repeater output</td>
 </tr>
 <tr>
 <td style="padding:10px;border-bottom:1px solid #30363d;">19</td>
 <td style="padding:10px;border-bottom:1px solid #30363d;">462.6500</td>
-<td style="padding:10px;border-bottom:1px solid #30363d;">Main channel</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">2 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Up to 50 W TX output*</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Simplex / repeater output</td>
 </tr>
 <tr>
 <td style="padding:10px;border-bottom:1px solid #30363d;">20</td>
 <td style="padding:10px;border-bottom:1px solid #30363d;">462.6750</td>
-<td style="padding:10px;border-bottom:1px solid #30363d;">Main channel</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">2 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Up to 50 W TX output*</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Simplex / repeater output</td>
 </tr>
 <tr>
 <td style="padding:10px;border-bottom:1px solid #30363d;">21</td>
 <td style="padding:10px;border-bottom:1px solid #30363d;">462.7000</td>
-<td style="padding:10px;border-bottom:1px solid #30363d;">Main channel</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">2 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Up to 50 W TX output*</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Simplex / repeater output</td>
 </tr>
 <tr>
 <td style="padding:10px;border-bottom:1px solid #30363d;">22</td>
 <td style="padding:10px;border-bottom:1px solid #30363d;">462.7250</td>
-<td style="padding:10px;border-bottom:1px solid #30363d;">Main channel</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">2 W ERP</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Up to 50 W TX output*</td>
+<td style="padding:10px;border-bottom:1px solid #30363d;">Simplex / repeater output</td>
 </tr>
 </tbody></table></div>
-<p>On the 462/467 MHz main channels, applicable mobile, base and repeater stations are limited to 50 watts transmitter output; separately defined fixed stations have a 15-watt limit. Other station and equipment restrictions also apply.</p>
-<p>ERP represents effective radiated power and includes antenna characteristics. It is not always equivalent to the transmitter's output power.</p>
+
+  <p><strong>* GMRS main-channel power:</strong> Applicable mobile, base and repeater stations are limited to 50 watts transmitter output. Separately defined fixed stations have a 15-watt transmitter-output limit. Equipment and station restrictions also apply.</p>
+
+  <p><strong>ERP vs transmitter output:</strong> Effective radiated power accounts for antenna gain and feedline losses. It is not necessarily equal to the transmitter's advertised output power.</p>
+
+  <p>FRS and GMRS share spectrum. Neither service has exclusive priority over the shared simplex frequencies. Listen before transmitting and avoid interfering with ongoing conversations.</p>
+
+  <p>Regulatory reference: FCC Part 95, sections 95.563, 95.567, 95.573, 95.587, 95.1763 and 95.1767.</p>
 </section>
 <section class="station-card">
 <h3>GMRS Repeater Programming</h3>

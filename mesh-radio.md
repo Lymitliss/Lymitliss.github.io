@@ -303,84 +303,6 @@ permalink: /mesh-radio/
   </ul>
 </div>
 
-<section class="station-card" id="aredn">
-  <h3 class="mesh-title">AREDN — Amateur Radio Emergency Data Network</h3>
-
-  <p>AREDN is an amateur radio IP networking platform designed to provide regional data communications using radio links and compatible network hardware.</p>
-
-  <p>Unlike MeshCore and Meshtastic, which primarily exchange small LoRa packets, AREDN supports conventional IP-based network applications and can carry substantially more data.</p>
-
-  <ul class="station-list">
-    <li><strong>Radio links:</strong> Compatible equipment operating on supported amateur radio bands.</li>
-    <li><strong>Services:</strong> Messaging, file sharing, web applications, VoIP, telemetry and video, subject to available bandwidth.</li>
-    <li><strong>Device-to-device:</strong> Multiple AREDN nodes can be interconnected locally over a wired network.</li>
-    <li><strong>Tunnels:</strong> Authorized Internet tunnels can connect separated mesh networks when a direct RF path is unavailable.</li>
-    <li><strong>Independent networking:</strong> AREDN can operate without general Internet access.</li>
-  </ul>
-
-  <h4>WOØF AREDN Equipment</h4>
-
-  <ul class="station-list">
-    <li>H7608 900 MHz HaLow node.</li>
-    <li>TP-Link CPE210 2.4 GHz node.</li>
-    <li>Local device-to-device networking between the two nodes.</li>
-    <li>Connection to a regional AREDN network through an authorized tunnel.</li>
-  </ul>
-
-  <p>A tunnel connection is not the same as a direct RF connection. The station does not provide general Internet access to the AREDN network.</p>
-
-  <h4>Choosing Between 900 MHz and 2.4 GHz</h4>
-
-  <p>Lower-frequency 900 MHz links can be useful for difficult propagation paths, while 2.4 GHz commonly provides greater available bandwidth. Antenna gain, terrain, interference, supported channel width and line of sight all influence the practical result.</p>
-</section>
-
-<section class="station-card" id="hamwan">
-  <h3 class="mesh-title">HamWAN — Puget Sound Data Ring</h3>
-
-  <p>HamWAN is a high-speed, IP-based amateur radio networking organization. Its Puget Sound Data Ring provides microwave network connectivity across parts of Western Washington.</p>
-
-  <p>The regional network uses elevated infrastructure sites, directional client antennas and microwave links around 5 GHz, including amateur allocations near 5.9 GHz. Its interconnected backbone uses routed network infrastructure rather than LoRa-style message flooding.</p>
-
-  <h4>What HamWAN Supports</h4>
-
-  <ul class="station-list">
-    <li>Multi-megabit amateur radio data connections.</li>
-    <li>Repeater linking and APRS infrastructure.</li>
-    <li>Remote radio and station monitoring.</li>
-    <li>Amateur radio web services, telemetry and video.</li>
-    <li>Redundant telecommunications for authorized emergency communications applications.</li>
-  </ul>
-
-  <h4>Connecting to HamWAN</h4>
-
-  <p>A typical client installation uses compatible microwave equipment and a directional antenna aimed toward an available HamWAN sector. Clear line of sight and adequate signal quality are important for reliable operation.</p>
-
-  <p>HamWAN uses network-specific configuration standards, including compatible TDMA radio operation. It is not a conventional household Wi-Fi network, and ordinary home Internet usage is not automatically permitted over amateur radio frequencies.</p>
-
-  <h4>AREDN vs HamWAN</h4>
-
-  <div style="overflow-x:auto;">
-    <table style="width:100%;border-collapse:collapse;">
-      <thead>
-        <tr>
-          <th style="padding:10px;">Feature</th>
-          <th style="padding:10px;">AREDN</th>
-          <th style="padding:10px;">HamWAN</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>Network design</td><td>Distributed amateur IP mesh</td><td>Managed, routed microwave infrastructure</td></tr>
-        <tr><td>Radio systems</td><td>Multiple supported bands and platforms</td><td>Primarily 5 GHz microwave links in Puget Sound</td></tr>
-        <tr><td>Typical connection</td><td>Local RF mesh, DtD or authorized tunnel</td><td>Directional client connection to a network sector</td></tr>
-        <tr><td>Applications</td><td>Local and regional network services</td><td>High-speed regional amateur network access</td></tr>
-        <tr><td>Internet connection</td><td>Not required for local mesh operation</td><td>Network includes Internet peering and routing</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <p>Both systems complement LoRa messaging, but they are separate networking technologies. Connections and traffic must comply with the applicable amateur radio rules.</p>
-</section>
-
 <section class="station-card" id="woof-observers">
   <h3 class="mesh-title">WOØF MeshCore Observers and Infrastructure</h3>
 
@@ -685,6 +607,84 @@ permalink: /mesh-radio/
     </li>
   </ul>
 </div>
+
+<section class="station-card" id="aredn">
+  <h3 class="mesh-title">AREDN — Amateur Radio Emergency Data Network</h3>
+
+  <p>AREDN is an amateur radio IP networking platform designed to provide regional data communications using radio links and compatible network hardware.</p>
+
+  <p>Unlike MeshCore and Meshtastic, which primarily exchange small LoRa packets, AREDN supports conventional IP-based network applications and can carry substantially more data.</p>
+
+  <ul class="station-list">
+    <li><strong>Radio links:</strong> Compatible equipment operating on supported amateur radio bands.</li>
+    <li><strong>Services:</strong> Messaging, file sharing, web applications, VoIP, telemetry and video, subject to available bandwidth.</li>
+    <li><strong>Device-to-device:</strong> Multiple AREDN nodes can be interconnected locally over a wired network.</li>
+    <li><strong>Tunnels:</strong> Authorized Internet tunnels can connect separated mesh networks when a direct RF path is unavailable.</li>
+    <li><strong>Independent networking:</strong> AREDN can operate without general Internet access.</li>
+  </ul>
+
+  <h4>WOØF AREDN Equipment</h4>
+
+  <ul class="station-list">
+    <li>H7608 900 MHz HaLow node.</li>
+    <li>TP-Link CPE210 2.4 GHz node.</li>
+    <li>Local device-to-device networking between the two nodes.</li>
+    <li>Connection to a regional AREDN network through an authorized tunnel.</li>
+  </ul>
+
+  <p>A tunnel connection is not the same as a direct RF connection. The station does not provide general Internet access to the AREDN network.</p>
+
+  <h4>Choosing Between 900 MHz and 2.4 GHz</h4>
+
+  <p>Lower-frequency 900 MHz links can be useful for difficult propagation paths, while 2.4 GHz commonly provides greater available bandwidth. Antenna gain, terrain, interference, supported channel width and line of sight all influence the practical result.</p>
+</section>
+
+<section class="station-card" id="hamwan">
+  <h3 class="mesh-title">HamWAN — Puget Sound Data Ring</h3>
+
+  <p>HamWAN is a high-speed, IP-based amateur radio networking organization. Its Puget Sound Data Ring provides microwave network connectivity across parts of Western Washington.</p>
+
+  <p>The regional network uses elevated infrastructure sites, directional client antennas and microwave links around 5 GHz, including amateur allocations near 5.9 GHz. Its interconnected backbone uses routed network infrastructure rather than LoRa-style message flooding.</p>
+
+  <h4>What HamWAN Supports</h4>
+
+  <ul class="station-list">
+    <li>Multi-megabit amateur radio data connections.</li>
+    <li>Repeater linking and APRS infrastructure.</li>
+    <li>Remote radio and station monitoring.</li>
+    <li>Amateur radio web services, telemetry and video.</li>
+    <li>Redundant telecommunications for authorized emergency communications applications.</li>
+  </ul>
+
+  <h4>Connecting to HamWAN</h4>
+
+  <p>A typical client installation uses compatible microwave equipment and a directional antenna aimed toward an available HamWAN sector. Clear line of sight and adequate signal quality are important for reliable operation.</p>
+
+  <p>HamWAN uses network-specific configuration standards, including compatible TDMA radio operation. It is not a conventional household Wi-Fi network, and ordinary home Internet usage is not automatically permitted over amateur radio frequencies.</p>
+
+  <h4>AREDN vs HamWAN</h4>
+
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;">
+      <thead>
+        <tr>
+          <th style="padding:10px;">Feature</th>
+          <th style="padding:10px;">AREDN</th>
+          <th style="padding:10px;">HamWAN</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Network design</td><td>Distributed amateur IP mesh</td><td>Managed, routed microwave infrastructure</td></tr>
+        <tr><td>Radio systems</td><td>Multiple supported bands and platforms</td><td>Primarily 5 GHz microwave links in Puget Sound</td></tr>
+        <tr><td>Typical connection</td><td>Local RF mesh, DtD or authorized tunnel</td><td>Directional client connection to a network sector</td></tr>
+        <tr><td>Applications</td><td>Local and regional network services</td><td>High-speed regional amateur network access</td></tr>
+        <tr><td>Internet connection</td><td>Not required for local mesh operation</td><td>Network includes Internet peering and routing</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Both systems complement LoRa messaging, but they are separate networking technologies. Connections and traffic must comply with the applicable amateur radio rules.</p>
+</section>
 
 <div class="station-card">
   <h3 class="mesh-title">Thank You</h3>

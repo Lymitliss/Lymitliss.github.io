@@ -122,6 +122,40 @@ permalink: /vhf-uhf-radio/
     box-shadow: 0 0 12px #58a6ff;
   }
 
+  #woof-iss-radio .iss-frequency-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .95rem;
+  }
+
+  #woof-iss-radio .iss-frequency-table th {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #30363d;
+    color: #58a6ff;
+    white-space: nowrap;
+  }
+
+  #woof-iss-radio .iss-frequency-table td {
+    padding: 10px;
+    border-bottom: 1px solid #1f2933;
+    vertical-align: top;
+  }
+
+  #woof-iss-radio .iss-subtitle {
+    color: #58a6ff;
+    margin-top: 24px;
+    margin-bottom: 10px;
+  }
+
+  #woof-iss-radio .iss-notice {
+    border-left: 3px solid #eab308;
+    background: rgba(234, 179, 8, .06);
+    padding: 12px 15px;
+    margin: 16px 0;
+    border-radius: 4px;
+  }
+
   @media (max-width: 600px) {
     #woof-iss-map {
       height: 340px;
@@ -641,6 +675,283 @@ permalink: /vhf-uhf-radio/
   }
 })();
 </script>
+
+<section class="station-card" id="woof-iss-radio">
+  <h3>Amateur Radio on the International Space Station</h3>
+
+  <p>
+    The International Space Station carries amateur radio equipment
+    through the ARISS (Amateur Radio on the International Space Station)
+    program. Its Kenwood dual-band radios support 2-meter and
+    70-centimeter operations, including FM voice, a cross-band
+    repeater, APRS packet communications, and occasional special events.
+  </p>
+
+  <p>
+    Licensed amateur radio operators can communicate with other
+    ground stations through the ISS repeater when it is operational.
+    Astronauts occasionally make direct voice contacts with amateurs
+    during their personal time.
+  </p>
+
+  <h4 class="iss-subtitle">ISS Amateur Radio Frequencies</h4>
+
+  <div style="overflow-x:auto;">
+    <table class="iss-frequency-table">
+      <thead>
+        <tr>
+          <th>Operation</th>
+          <th>Transmit (MHz)</th>
+          <th>Receive (MHz)</th>
+          <th>Mode / Tone</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Cross-band voice repeater</strong></td>
+          <td>145.990</td>
+          <td>437.800</td>
+          <td>FM / 67.0 Hz TX tone</td>
+        </tr>
+        <tr>
+          <td>Direct crew contact (North America)</td>
+          <td>144.490</td>
+          <td>145.800</td>
+          <td>FM</td>
+        </tr>
+        <tr>
+          <td>VHF APRS / packet</td>
+          <td>145.825</td>
+          <td>145.825</td>
+          <td>1200 baud packet</td>
+        </tr>
+        <tr>
+          <td>UHF APRS / packet</td>
+          <td>437.825</td>
+          <td>437.825</td>
+          <td>Packet / APRS</td>
+        </tr>
+        <tr>
+          <td>Educational crew contacts</td>
+          <td>Receive only</td>
+          <td>145.800</td>
+          <td>FM</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="iss-notice">
+    <strong>Important:</strong>
+    ISS radio modes and availability change. Spacewalks, docking,
+    undocking, educational contacts and other station activities
+    may temporarily interrupt amateur radio operations.
+    Check the latest ARISS station status and listen before transmitting.
+    The live map indicates orbital position, not radio availability.
+  </div>
+
+  <h4 class="iss-subtitle">Using the ISS FM Repeater</h4>
+
+  <p>
+    The ISS cross-band repeater works much like a terrestrial FM
+    repeater, except that it travels overhead at approximately
+    17,000 mph. It receives your transmission on 2 meters and
+    retransmits it on 70 centimeters, allowing communication
+    between amateur stations located within its radio footprint.
+  </p>
+
+  <ol class="station-list">
+    <li>
+      <strong>Program your radio:</strong>
+      Transmit on 145.990 MHz with a 67.0 Hz CTCSS tone
+      and receive on 437.800 MHz. Select FM mode.
+      Your radio must support separate transmit and receive
+      frequencies on different bands.
+    </li>
+    <li>
+      <strong>Watch the tracker:</strong>
+      Wait until the ISS approaches your location and rises above
+      your local horizon. Higher-elevation passes generally provide
+      better reception than low passes.
+    </li>
+    <li>
+      <strong>Listen first:</strong>
+      Confirm that the repeater is operating and that you can hear
+      other stations or the repeater's downlink before transmitting.
+    </li>
+    <li>
+      <strong>Make a brief call:</strong>
+      Use your amateur radio callsign and Maidenhead grid locator.
+      Wait for another station to respond before calling again.
+    </li>
+    <li>
+      <strong>Keep contacts short:</strong>
+      Exchange callsigns and grid locators, then leave room for
+      other operators during the limited pass.
+    </li>
+  </ol>
+
+  <p>
+    Full-duplex operation is preferred because it allows you to
+    hear your own retransmitted signal while transmitting.
+    This helps confirm that you are successfully reaching the ISS
+    rather than unintentionally interfering with other users.
+  </p>
+
+  <h4 class="iss-subtitle">Doppler Shift and Radio Programming</h4>
+
+  <p>
+    The ISS moves quickly enough that its received frequency changes
+    noticeably throughout a pass. The effect is especially significant
+    on the 70-centimeter downlink. As the station approaches,
+    the received frequency is higher than nominal. As it moves away,
+    the received frequency becomes lower.
+  </p>
+
+  <p>
+    A convenient starting point is to program five memories with the
+    same 2-meter transmit frequency and progressively lower
+    70-centimeter receive frequencies.
+  </p>
+
+  <div style="overflow-x:auto;">
+    <table class="iss-frequency-table">
+      <thead>
+        <tr>
+          <th>Memory / Pass Stage</th>
+          <th>TX (MHz)</th>
+          <th>RX (MHz)</th>
+          <th>TX Tone</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ISS 1 — Approaching</td>
+          <td>145.990</td>
+          <td>437.810</td>
+          <td>67.0 Hz</td>
+        </tr>
+        <tr>
+          <td>ISS 2 — Approaching</td>
+          <td>145.990</td>
+          <td>437.805</td>
+          <td>67.0 Hz</td>
+        </tr>
+        <tr>
+          <td>ISS 3 — Near closest approach</td>
+          <td>145.990</td>
+          <td>437.800</td>
+          <td>67.0 Hz</td>
+        </tr>
+        <tr>
+          <td>ISS 4 — Departing</td>
+          <td>145.990</td>
+          <td>437.795</td>
+          <td>67.0 Hz</td>
+        </tr>
+        <tr>
+          <td>ISS 5 — Departing</td>
+          <td>145.990</td>
+          <td>437.790</td>
+          <td>67.0 Hz</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    These are approximate manual Doppler settings. Change memories
+    as necessary to maintain clear reception. More advanced satellite
+    radios and tracking software can automatically correct both
+    transmit and receive frequencies throughout the pass.
+  </p>
+
+  <h4 class="iss-subtitle">Talking Directly to Astronauts</h4>
+
+  <p>
+    Direct voice contact is different from using the cross-band
+    repeater. In North America, the traditional 2-meter crew-contact
+    frequencies are 144.490 MHz for ground-to-ISS transmissions
+    and 145.800 MHz for receiving the ISS.
+  </p>
+
+  <p>
+    Astronaut contacts are uncommon and depend on the crew's
+    schedule and selected radio mode. If a crew member is actively
+    inviting general contacts, licensed amateurs can respond using
+    the appropriate uplink. Crew members may also participate in
+    conversations through the cross-band repeater.
+  </p>
+
+  <p>
+    Scheduled educational contacts should be monitored without
+    transmitting. Common ISS amateur radio callsigns include NA1SS
+    and RS0ISS.
+  </p>
+
+  <h4 class="iss-subtitle">APRS and Digital Packet Radio</h4>
+
+  <p>
+    The ISS can also operate as a packet digipeater, allowing
+    compatible amateur radio stations to relay digital messages.
+    The traditional VHF packet channel is 145.825 MHz simplex.
+    UHF packet operation is also supported on 437.825 MHz.
+  </p>
+
+  <p>
+    As of the December 22, 2026 ARISS equipment status report,
+    the Zvezda module radio was configured for UHF APRS operation
+    on 437.825 MHz during equipment testing. Confirm the currently
+    active packet frequency and radio availability before operating.
+  </p>
+
+  <h4 class="iss-subtitle">Recommended Equipment</h4>
+
+  <ul class="station-list">
+    <li>
+      <span class="station-label">Radio:</span>
+      A dual-band 2m/70cm FM transceiver capable of cross-band
+      split-frequency operation. Full duplex or two separate radios
+      is preferable.
+    </li>
+    <li>
+      <span class="station-label">Antenna:</span>
+      A handheld dual-band Yagi is a good starting point.
+      Outdoor omnidirectional antennas may also work on favorable passes.
+    </li>
+    <li>
+      <span class="station-label">Transmit power:</span>
+      Start with low power. A 5-watt handheld and directional
+      antenna can be sufficient for many passes.
+    </li>
+    <li>
+      <span class="station-label">Location:</span>
+      An open area with minimal buildings, trees and other
+      obstructions between you and the ISS.
+    </li>
+    <li>
+      <span class="station-label">Tracking:</span>
+      Use the map above to see the station's position, estimated
+      footprint and elevation relative to Seattle.
+    </li>
+  </ul>
+
+  <h4 class="iss-subtitle">Good Satellite Operating Practices</h4>
+
+  <ul class="station-list">
+    <li>Listen before transmitting.</li>
+    <li>Do not transmit if you cannot hear the repeater.</li>
+    <li>Use the minimum power necessary for reliable communication.</li>
+    <li>Do not transmit on the voice downlink frequencies.</li>
+    <li>Keep transmissions brief and allow other stations to make contacts.</li>
+    <li>Transmit only within your amateur radio license privileges.</li>
+  </ul>
+
+  <p>
+    Frequency and operating information is based on ARISS and
+    AMSAT guidance reviewed in January 2027.
+  </p>
+</section>
 
 <div class="station-card">
   <h3>Seattle / Puget Sound Voice Repeaters</h3>
